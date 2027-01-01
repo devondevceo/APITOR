@@ -1,0 +1,76 @@
+partdown 3
+part "Заготовка лотка" {
+  material "PLA"
+  color "#7fb069"
+  made by print(walls: 3, infill: 15, supports: false)
+  or made by print(walls: 3, infill: 15, supports: false), material "PETG"
+
+  param size = 168 mm in 150..172 mm "Сторона лотка"
+  param tall = 42 mm in 30..60 mm "Высота лотка"
+  param wall = 2 mm in 1.2..2.4 mm "Наружная стенка"
+  param rib = 1.2 mm in 0.8..2 mm "Перегородка"
+  param base = 1.6 mm in 1.2..2.4 mm "Дно"
+  param nest = 2.5 mm in 2..4 mm "Глубина посадки лотков"
+  param row1 = 81 mm in 24..110 mm "Ряд 1 от края: глубина"
+  param cell_a_w = 81 mm in 20..130 mm "Ячейка А: ширина"
+  param cell_c_w = 81 mm in 20..130 mm "Ячейка В: ширина"
+  param slope = 3.6 mm in 3.4..3.9 mm "Скос у дна"
+  let half = size / 2
+  let inner = size - 2 * wall
+  let x0 = -half + wall
+  let x1 = half - wall
+  let y1a = -half + wall
+  let y1b = y1a + row1
+  let cell_a_a = x0
+  let cell_a_b = cell_a_a + cell_a_w
+  let cell_b_a = cell_a_b + rib
+  let cell_b_b = x1
+  let y2a = y1b + rib
+  let y2b = half - wall
+  let cell_c_a = x0
+  let cell_c_b = cell_c_a + cell_c_w
+  let cell_d_a = cell_c_b + rib
+  let cell_d_b = x1
+
+  // The whole tray as one block, above its foot
+  sketch plan on xy { outline = rect(size, size, corner: 7 mm) }
+  body = extrude(plan, tall - 2.4 mm, from: 2.4 mm)
+  // why: a 45 degree step prints without supports and leaves a groove for fingers between stacked trays
+  step = chamfer(edges(body.bottom, body.sides), wall + 0.3 mm)
+  // The foot drops inside the rim of the tray below, with 0.4 mm to spare on each side
+  sketch foot_plan on xy { outline = rect(size - 2 * wall - 0.8 mm, size - 2 * wall - 0.8 mm, corner: 5 mm) }
+  foot = extrude(foot_plan, 3 mm)
+  // why: dividers stop below the rim, so the tray above rests on them and closes every compartment
+  sketch rim_plan on body.top { outline = rect(inner, inner, corner: 5.4 mm) }
+  rim = cut(rim_plan, depth: nest)
+  // One pocket for each kind of part
+  sketch cells_plan on xy(tall - nest) {
+    cell_a = rect(cell_a_b - cell_a_a, y1b - (y1a), center: [(cell_a_a + cell_a_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    cell_b = rect(cell_b_b - cell_b_a, y1b - (y1a), center: [(cell_b_a + cell_b_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    cell_c = rect(cell_c_b - cell_c_a, y2b - (y2a), center: [(cell_c_a + cell_c_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    cell_d = rect(cell_d_b - cell_d_a, y2b - (y2a), center: [(cell_d_a + cell_d_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+  }
+  cells = cut(cells_plan, depth: tall - nest - base - slope)
+  // why: sloped floor edges help to scoop parts out, and keep the wall thick where the foot steps in
+  sketch scoop_plan on xy(base + slope) {
+    cell_a_low = rect(cell_a_b - cell_a_a, y1b - (y1a), center: [(cell_a_a + cell_a_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    cell_b_low = rect(cell_b_b - cell_b_a, y1b - (y1a), center: [(cell_b_a + cell_b_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    cell_c_low = rect(cell_c_b - cell_c_a, y2b - (y2a), center: [(cell_c_a + cell_c_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    cell_d_low = rect(cell_d_b - cell_d_a, y2b - (y2a), center: [(cell_d_a + cell_d_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+  }
+  scoop = cut(scoop_plan, depth: slope, draft: 45 deg)
+  // Names on the floors, seen when a compartment is empty
+  sketch names_plan on xy(base) {
+    cell_a_name = move(stroke([[-1.70 mm, -2.55 mm], [-1.70 mm, 0.85 mm], [-0.00 mm, 2.55 mm], [1.70 mm, 0.85 mm], [1.70 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-1.70 mm, -0.85 mm], [1.70 mm, -0.85 mm]], width: 0.9 mm), by: [(cell_a_a + cell_a_b) / 2, (y1a + y1b) / 2])
+    cell_b_name = move(stroke([[1.70 mm, 2.55 mm], [-1.70 mm, 2.55 mm], [-1.70 mm, -2.55 mm], [0.85 mm, -2.55 mm], [1.70 mm, -1.70 mm], [1.70 mm, -0.42 mm], [0.85 mm, 0.43 mm], [-1.70 mm, 0.43 mm]], width: 0.9 mm), by: [(cell_b_a + cell_b_b) / 2, (y1a + y1b) / 2])
+    cell_c_name = move(stroke([[0.85 mm, 0.17 mm], [1.70 mm, 1.02 mm], [1.70 mm, 1.70 mm], [0.85 mm, 2.55 mm], [-1.70 mm, 2.55 mm], [-1.70 mm, -2.55 mm], [0.85 mm, -2.55 mm], [1.70 mm, -1.70 mm], [1.70 mm, -0.68 mm], [0.85 mm, 0.17 mm], [-1.70 mm, 0.17 mm]], width: 0.9 mm), by: [(cell_c_a + cell_c_b) / 2, (y2a + y2b) / 2])
+    cell_d_name = move(stroke([[-1.49 mm, -2.55 mm], [-1.49 mm, 2.55 mm], [1.49 mm, 2.55 mm]], width: 0.9 mm), by: [(cell_d_a + cell_d_b) / 2, (y2a + y2b) / 2])
+  }
+  names = cut(names_plan, depth: 0.6 mm)
+  // The tray name, to read from the front of the stack
+  sketch title_plan on xz(half) { title = stroke([[-58.49 mm, 16.90 mm], [-58.49 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-51.69 mm, 16.90 mm], [-51.69 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-58.49 mm, 22.00 mm], [-51.69 mm, 22.00 mm]], width: 1.8 mm) + stroke([[-45.67 mm, 16.90 mm], [-42.27 mm, 16.90 mm], [-40.57 mm, 18.60 mm], [-40.57 mm, 25.40 mm], [-42.27 mm, 27.10 mm], [-45.67 mm, 27.10 mm], [-47.37 mm, 25.40 mm], [-47.37 mm, 18.60 mm], [-45.67 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-31.15 mm, 22.34 mm], [-29.45 mm, 24.04 mm], [-29.45 mm, 25.40 mm], [-31.15 mm, 27.10 mm], [-36.25 mm, 27.10 mm], [-36.25 mm, 16.90 mm], [-31.15 mm, 16.90 mm], [-29.45 mm, 18.60 mm], [-29.45 mm, 20.64 mm], [-31.15 mm, 22.34 mm], [-36.25 mm, 22.34 mm]], width: 1.8 mm) + stroke([[-25.13 mm, 27.10 mm], [-25.13 mm, 16.90 mm], [-20.71 mm, 16.90 mm], [-19.18 mm, 18.60 mm], [-19.18 mm, 21.15 mm], [-20.71 mm, 22.85 mm], [-25.13 mm, 22.85 mm]], width: 1.8 mm) + stroke([[-15.61 mm, 16.90 mm], [-15.61 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-11.29 mm, 27.10 mm], [-11.29 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-11.04 mm, 17.41 mm], [-4.75 mm, 26.59 mm]], width: 1.8 mm) + stroke([[-4.49 mm, 27.10 mm], [-4.49 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-9.25 mm, 29.65 mm], [-6.53 mm, 29.65 mm]], width: 1.8 mm) + stroke([[7.21 mm, 16.90 mm], [8.91 mm, 18.60 mm], [8.91 mm, 27.10 mm], [14.01 mm, 27.10 mm], [14.01 mm, 16.90 mm]], width: 1.8 mm) + stroke([[20.03 mm, 16.90 mm], [23.43 mm, 16.90 mm], [25.13 mm, 18.60 mm], [25.13 mm, 25.40 mm], [23.43 mm, 27.10 mm], [20.03 mm, 27.10 mm], [18.33 mm, 25.40 mm], [18.33 mm, 18.60 mm], [20.03 mm, 16.90 mm]], width: 1.8 mm) + stroke([[29.45 mm, 27.10 mm], [36.25 mm, 27.10 mm]], width: 1.8 mm) + stroke([[32.85 mm, 27.10 mm], [32.85 mm, 16.90 mm]], width: 1.8 mm) + stroke([[42.27 mm, 16.90 mm], [45.67 mm, 16.90 mm], [47.37 mm, 18.60 mm], [47.37 mm, 25.40 mm], [45.67 mm, 27.10 mm], [42.27 mm, 27.10 mm], [40.57 mm, 25.40 mm], [40.57 mm, 18.60 mm], [42.27 mm, 16.90 mm]], width: 1.8 mm) + stroke([[51.69 mm, 16.90 mm], [51.69 mm, 27.10 mm]], width: 1.8 mm) + stroke([[58.49 mm, 27.10 mm], [51.69 mm, 21.32 mm]], width: 1.8 mm) + stroke([[53.73 mm, 23.02 mm], [58.49 mm, 16.90 mm]], width: 1.8 mm) }
+  title = cut(title_plan, depth: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame next = place(origin: [0, 0, tall - nest], z: [0, 0, 1])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

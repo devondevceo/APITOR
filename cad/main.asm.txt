@@ -1,0 +1,17 @@
+partdown 3
+assembly "Сортер для Robot J" {
+  use motor = part("motor.part")
+  use drive = part("drive.part")
+  use mechanics = part("mechanics.part")
+  use bricks = part("bricks.part")
+  use lid = part("lid.part")
+  use lid_art = part("lid_art.part")
+  // The heaviest parts, the motor block, tracks and wheels, go at the bottom
+  joint base = prismatic(motor.next, drive.seat, same_way: true, limit: 0..120 mm, at: 0 mm)
+  joint first = prismatic(drive.next, mechanics.seat, same_way: true, limit: 0..120 mm, at: 0 mm)
+  joint second = prismatic(mechanics.next, bricks.seat, same_way: true, limit: 0..120 mm, at: 0 mm)
+  joint cover = prismatic(bricks.next, lid.seat, same_way: true, limit: 0..120 mm, at: 0 mm)
+  joint inlay = fixed(lid.art_seat, lid_art.seat, same_way: true)
+  pose stacked = [base: 0 mm, first: 0 mm, second: 0 mm, cover: 0 mm]
+  pose opened = [base: 70 mm, first: 70 mm, second: 70 mm, cover: 60 mm]
+}

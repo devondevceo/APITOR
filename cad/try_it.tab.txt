@@ -1,0 +1,4983 @@
+{
+ "title": "Try it",
+ "about": "Открыть сортер и достать моторный блок",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "loose": [
+   "lid",
+   "bricks",
+   "mechanics",
+   "drive"
+  ],
+  "standIns": {
+   "mechanics": [
+    {
+     "box": [
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(mechanics.base) - (0 mm)"
+     ],
+     "at": [
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((0 mm) + (mechanics.base)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-(mechanics.size/2 - mechanics.wall)) - (-(mechanics.size/2))",
+      "(mechanics.size/2) - (-(mechanics.size/2))",
+      "(mechanics.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(mechanics.size/2)) + (-(mechanics.size/2 - mechanics.wall))) / 2",
+      "((-(mechanics.size/2)) + (mechanics.size/2)) / 2",
+      "((4.4 mm) + (mechanics.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.size/2) - (-(mechanics.size/2))",
+      "(-(mechanics.size/2 - mechanics.wall)) - (-(mechanics.size/2))",
+      "(mechanics.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(mechanics.size/2)) + (mechanics.size/2)) / 2",
+      "((-(mechanics.size/2)) + (-(mechanics.size/2 - mechanics.wall))) / 2",
+      "((4.4 mm) + (mechanics.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-((mechanics.size/2 - mechanics.wall) - 0.4 mm) + 1.6 mm) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(4.4 mm) - (mechanics.base)"
+     ],
+     "at": [
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (-((mechanics.size/2 - mechanics.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((mechanics.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(-((mechanics.size/2 - mechanics.wall) - 0.4 mm) + 1.6 mm) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(4.4 mm) - (mechanics.base)"
+     ],
+     "at": [
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (-((mechanics.size/2 - mechanics.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((mechanics.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.size/2) - ((mechanics.size/2 - mechanics.wall))",
+      "(mechanics.size/2) - (-(mechanics.size/2))",
+      "(mechanics.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "(((mechanics.size/2 - mechanics.wall)) + (mechanics.size/2)) / 2",
+      "((-(mechanics.size/2)) + (mechanics.size/2)) / 2",
+      "((4.4 mm) + (mechanics.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.size/2) - (-(mechanics.size/2))",
+      "(mechanics.size/2) - ((mechanics.size/2 - mechanics.wall))",
+      "(mechanics.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(mechanics.size/2)) + (mechanics.size/2)) / 2",
+      "(((mechanics.size/2 - mechanics.wall)) + (mechanics.size/2)) / 2",
+      "((4.4 mm) + (mechanics.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (((mechanics.size/2 - mechanics.wall) - 0.4 mm) - 1.6 mm)",
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(4.4 mm) - (mechanics.base)"
+     ],
+     "at": [
+      "((((mechanics.size/2 - mechanics.wall) - 0.4 mm) - 1.6 mm) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((mechanics.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (-((mechanics.size/2 - mechanics.wall) - 0.4 mm))",
+      "(((mechanics.size/2 - mechanics.wall) - 0.4 mm)) - (((mechanics.size/2 - mechanics.wall) - 0.4 mm) - 1.6 mm)",
+      "(4.4 mm) - (mechanics.base)"
+     ],
+     "at": [
+      "((-((mechanics.size/2 - mechanics.wall) - 0.4 mm)) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((((mechanics.size/2 - mechanics.wall) - 0.4 mm) - 1.6 mm) + (((mechanics.size/2 - mechanics.wall) - 0.4 mm))) / 2",
+      "((mechanics.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((mechanics.size/2 - mechanics.wall)) - (-(mechanics.size/2 - mechanics.wall))",
+      "(mechanics.y1b + mechanics.rib) - (mechanics.y1b)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((-(mechanics.size/2 - mechanics.wall)) + ((mechanics.size/2 - mechanics.wall))) / 2",
+      "((mechanics.y1b) + (mechanics.y1b + mechanics.rib)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.long_beams_b + mechanics.rib) - (mechanics.long_beams_b)",
+      "(mechanics.y1b) - (mechanics.y1a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.long_beams_b) + (mechanics.long_beams_b + mechanics.rib)) / 2",
+      "((mechanics.y1a) + (mechanics.y1b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((mechanics.size/2 - mechanics.wall)) - (-(mechanics.size/2 - mechanics.wall))",
+      "(mechanics.y2b + mechanics.rib) - (mechanics.y2b)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((-(mechanics.size/2 - mechanics.wall)) + ((mechanics.size/2 - mechanics.wall))) / 2",
+      "((mechanics.y2b) + (mechanics.y2b + mechanics.rib)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.long_axles_b + mechanics.rib) - (mechanics.long_axles_b)",
+      "(mechanics.y2b) - (mechanics.y2a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.long_axles_b) + (mechanics.long_axles_b + mechanics.rib)) / 2",
+      "((mechanics.y2a) + (mechanics.y2b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((mechanics.size/2 - mechanics.wall)) - (-(mechanics.size/2 - mechanics.wall))",
+      "(mechanics.y3b + mechanics.rib) - (mechanics.y3b)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((-(mechanics.size/2 - mechanics.wall)) + ((mechanics.size/2 - mechanics.wall))) / 2",
+      "((mechanics.y3b) + (mechanics.y3b + mechanics.rib)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.short_beams_b + mechanics.rib) - (mechanics.short_beams_b)",
+      "(mechanics.y3b) - (mechanics.y3a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.short_beams_b) + (mechanics.short_beams_b + mechanics.rib)) / 2",
+      "((mechanics.y3a) + (mechanics.y3b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.small_wheels_b + mechanics.rib) - (mechanics.small_wheels_b)",
+      "(mechanics.y4b) - (mechanics.y4a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.small_wheels_b) + (mechanics.small_wheels_b + mechanics.rib)) / 2",
+      "((mechanics.y4a) + (mechanics.y4b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.small_gears_b + mechanics.rib) - (mechanics.small_gears_b)",
+      "(mechanics.y4b) - (mechanics.y4a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.small_gears_b) + (mechanics.small_gears_b + mechanics.rib)) / 2",
+      "((mechanics.y4a) + (mechanics.y4b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.pins_b + mechanics.rib) - (mechanics.pins_b)",
+      "(mechanics.y4b) - (mechanics.y4a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.pins_b) + (mechanics.pins_b + mechanics.rib)) / 2",
+      "((mechanics.y4a) + (mechanics.y4b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(mechanics.half_pins_b + mechanics.rib) - (mechanics.half_pins_b)",
+      "(mechanics.y4b) - (mechanics.y4a)",
+      "((mechanics.tall - mechanics.nest)) - (mechanics.base)"
+     ],
+     "at": [
+      "((mechanics.half_pins_b) + (mechanics.half_pins_b + mechanics.rib)) / 2",
+      "((mechanics.y4a) + (mechanics.y4b)) / 2",
+      "((mechanics.base) + ((mechanics.tall - mechanics.nest))) / 2"
+     ]
+    }
+   ],
+   "drive": [
+    {
+     "box": [
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(drive.base) - (0 mm)"
+     ],
+     "at": [
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((0 mm) + (drive.base)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-(drive.size/2 - drive.wall)) - (-(drive.size/2))",
+      "(drive.size/2) - (-(drive.size/2))",
+      "(drive.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(drive.size/2)) + (-(drive.size/2 - drive.wall))) / 2",
+      "((-(drive.size/2)) + (drive.size/2)) / 2",
+      "((4.4 mm) + (drive.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(drive.size/2) - (-(drive.size/2))",
+      "(-(drive.size/2 - drive.wall)) - (-(drive.size/2))",
+      "(drive.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(drive.size/2)) + (drive.size/2)) / 2",
+      "((-(drive.size/2)) + (-(drive.size/2 - drive.wall))) / 2",
+      "((4.4 mm) + (drive.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-((drive.size/2 - drive.wall) - 0.4 mm) + 1.6 mm) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(4.4 mm) - (drive.base)"
+     ],
+     "at": [
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (-((drive.size/2 - drive.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((drive.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(-((drive.size/2 - drive.wall) - 0.4 mm) + 1.6 mm) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(4.4 mm) - (drive.base)"
+     ],
+     "at": [
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (-((drive.size/2 - drive.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((drive.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(drive.size/2) - ((drive.size/2 - drive.wall))",
+      "(drive.size/2) - (-(drive.size/2))",
+      "(drive.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "(((drive.size/2 - drive.wall)) + (drive.size/2)) / 2",
+      "((-(drive.size/2)) + (drive.size/2)) / 2",
+      "((4.4 mm) + (drive.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(drive.size/2) - (-(drive.size/2))",
+      "(drive.size/2) - ((drive.size/2 - drive.wall))",
+      "(drive.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(drive.size/2)) + (drive.size/2)) / 2",
+      "(((drive.size/2 - drive.wall)) + (drive.size/2)) / 2",
+      "((4.4 mm) + (drive.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (((drive.size/2 - drive.wall) - 0.4 mm) - 1.6 mm)",
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(4.4 mm) - (drive.base)"
+     ],
+     "at": [
+      "((((drive.size/2 - drive.wall) - 0.4 mm) - 1.6 mm) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((drive.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (-((drive.size/2 - drive.wall) - 0.4 mm))",
+      "(((drive.size/2 - drive.wall) - 0.4 mm)) - (((drive.size/2 - drive.wall) - 0.4 mm) - 1.6 mm)",
+      "(4.4 mm) - (drive.base)"
+     ],
+     "at": [
+      "((-((drive.size/2 - drive.wall) - 0.4 mm)) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((((drive.size/2 - drive.wall) - 0.4 mm) - 1.6 mm) + (((drive.size/2 - drive.wall) - 0.4 mm))) / 2",
+      "((drive.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(drive.tracks_b) - (drive.tracks_a)",
+      "(drive.rib / 2) - (-drive.rib / 2)",
+      "((drive.tall - drive.nest)) - (drive.base)"
+     ],
+     "at": [
+      "((drive.tracks_a) + (drive.tracks_b)) / 2",
+      "((-drive.rib / 2) + (drive.rib / 2)) / 2",
+      "((drive.base) + ((drive.tall - drive.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(drive.tracks_b + drive.rib) - (drive.tracks_b)",
+      "((drive.size/2 - drive.wall)) - (-(drive.size/2 - drive.wall))",
+      "((drive.tall - drive.nest)) - (drive.base)"
+     ],
+     "at": [
+      "((drive.tracks_b) + (drive.tracks_b + drive.rib)) / 2",
+      "((-(drive.size/2 - drive.wall)) + ((drive.size/2 - drive.wall))) / 2",
+      "((drive.base) + ((drive.tall - drive.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((drive.size/2 - drive.wall)) - (drive.tracks_b + drive.rib)",
+      "(drive.y1b + drive.rib) - (drive.y1b)",
+      "((drive.tall - drive.nest)) - (drive.base)"
+     ],
+     "at": [
+      "((drive.tracks_b + drive.rib) + ((drive.size/2 - drive.wall))) / 2",
+      "((drive.y1b) + (drive.y1b + drive.rib)) / 2",
+      "((drive.base) + ((drive.tall - drive.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(drive.big_gears_b + drive.rib) - (drive.big_gears_b)",
+      "(drive.y2b) - (drive.y2a)",
+      "((drive.tall - drive.nest)) - (drive.base)"
+     ],
+     "at": [
+      "((drive.big_gears_b) + (drive.big_gears_b + drive.rib)) / 2",
+      "((drive.y2a) + (drive.y2b)) / 2",
+      "((drive.base) + ((drive.tall - drive.nest))) / 2"
+     ]
+    }
+   ],
+   "bricks": [
+    {
+     "box": [
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(bricks.base) - (0 mm)"
+     ],
+     "at": [
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((0 mm) + (bricks.base)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-(bricks.size/2 - bricks.wall)) - (-(bricks.size/2))",
+      "(bricks.size/2) - (-(bricks.size/2))",
+      "(bricks.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(bricks.size/2)) + (-(bricks.size/2 - bricks.wall))) / 2",
+      "((-(bricks.size/2)) + (bricks.size/2)) / 2",
+      "((4.4 mm) + (bricks.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.size/2) - (-(bricks.size/2))",
+      "(-(bricks.size/2 - bricks.wall)) - (-(bricks.size/2))",
+      "(bricks.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(bricks.size/2)) + (bricks.size/2)) / 2",
+      "((-(bricks.size/2)) + (-(bricks.size/2 - bricks.wall))) / 2",
+      "((4.4 mm) + (bricks.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-((bricks.size/2 - bricks.wall) - 0.4 mm) + 1.6 mm) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(4.4 mm) - (bricks.base)"
+     ],
+     "at": [
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (-((bricks.size/2 - bricks.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((bricks.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(-((bricks.size/2 - bricks.wall) - 0.4 mm) + 1.6 mm) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(4.4 mm) - (bricks.base)"
+     ],
+     "at": [
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (-((bricks.size/2 - bricks.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((bricks.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.size/2) - ((bricks.size/2 - bricks.wall))",
+      "(bricks.size/2) - (-(bricks.size/2))",
+      "(bricks.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "(((bricks.size/2 - bricks.wall)) + (bricks.size/2)) / 2",
+      "((-(bricks.size/2)) + (bricks.size/2)) / 2",
+      "((4.4 mm) + (bricks.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.size/2) - (-(bricks.size/2))",
+      "(bricks.size/2) - ((bricks.size/2 - bricks.wall))",
+      "(bricks.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(bricks.size/2)) + (bricks.size/2)) / 2",
+      "(((bricks.size/2 - bricks.wall)) + (bricks.size/2)) / 2",
+      "((4.4 mm) + (bricks.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (((bricks.size/2 - bricks.wall) - 0.4 mm) - 1.6 mm)",
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(4.4 mm) - (bricks.base)"
+     ],
+     "at": [
+      "((((bricks.size/2 - bricks.wall) - 0.4 mm) - 1.6 mm) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((bricks.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (-((bricks.size/2 - bricks.wall) - 0.4 mm))",
+      "(((bricks.size/2 - bricks.wall) - 0.4 mm)) - (((bricks.size/2 - bricks.wall) - 0.4 mm) - 1.6 mm)",
+      "(4.4 mm) - (bricks.base)"
+     ],
+     "at": [
+      "((-((bricks.size/2 - bricks.wall) - 0.4 mm)) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((((bricks.size/2 - bricks.wall) - 0.4 mm) - 1.6 mm) + (((bricks.size/2 - bricks.wall) - 0.4 mm))) / 2",
+      "((bricks.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((bricks.size/2 - bricks.wall)) - (-(bricks.size/2 - bricks.wall))",
+      "(bricks.y1b + bricks.rib) - (bricks.y1b)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((-(bricks.size/2 - bricks.wall)) + ((bricks.size/2 - bricks.wall))) / 2",
+      "((bricks.y1b) + (bricks.y1b + bricks.rib)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.long_plates_b + bricks.rib) - (bricks.long_plates_b)",
+      "(bricks.y1b) - (bricks.y1a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.long_plates_b) + (bricks.long_plates_b + bricks.rib)) / 2",
+      "((bricks.y1a) + (bricks.y1b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((bricks.size/2 - bricks.wall)) - (-(bricks.size/2 - bricks.wall))",
+      "(bricks.y2b + bricks.rib) - (bricks.y2b)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((-(bricks.size/2 - bricks.wall)) + ((bricks.size/2 - bricks.wall))) / 2",
+      "((bricks.y2b) + (bricks.y2b + bricks.rib)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.short_plates_b + bricks.rib) - (bricks.short_plates_b)",
+      "(bricks.y2b) - (bricks.y2a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.short_plates_b) + (bricks.short_plates_b + bricks.rib)) / 2",
+      "((bricks.y2a) + (bricks.y2b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.tiny_b + bricks.rib) - (bricks.tiny_b)",
+      "(bricks.y2b) - (bricks.y2a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.tiny_b) + (bricks.tiny_b + bricks.rib)) / 2",
+      "((bricks.y2a) + (bricks.y2b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((bricks.size/2 - bricks.wall)) - (-(bricks.size/2 - bricks.wall))",
+      "(bricks.y3b + bricks.rib) - (bricks.y3b)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((-(bricks.size/2 - bricks.wall)) + ((bricks.size/2 - bricks.wall))) / 2",
+      "((bricks.y3b) + (bricks.y3b + bricks.rib)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.bricks_b + bricks.rib) - (bricks.bricks_b)",
+      "(bricks.y3b) - (bricks.y3a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.bricks_b) + (bricks.bricks_b + bricks.rib)) / 2",
+      "((bricks.y3a) + (bricks.y3b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.joints_b + bricks.rib) - (bricks.joints_b)",
+      "(bricks.y3b) - (bricks.y3a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.joints_b) + (bricks.joints_b + bricks.rib)) / 2",
+      "((bricks.y3a) + (bricks.y3b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.slopes_b + bricks.rib) - (bricks.slopes_b)",
+      "(bricks.y4b) - (bricks.y4a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.slopes_b) + (bricks.slopes_b + bricks.rib)) / 2",
+      "((bricks.y4a) + (bricks.y4b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(bricks.curves_b + bricks.rib) - (bricks.curves_b)",
+      "(bricks.y4b) - (bricks.y4a)",
+      "((bricks.tall - bricks.nest)) - (bricks.base)"
+     ],
+     "at": [
+      "((bricks.curves_b) + (bricks.curves_b + bricks.rib)) / 2",
+      "((bricks.y4a) + (bricks.y4b)) / 2",
+      "((bricks.base) + ((bricks.tall - bricks.nest))) / 2"
+     ]
+    }
+   ],
+   "motor": [
+    {
+     "box": [
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(motor.base) - (0 mm)"
+     ],
+     "at": [
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((0 mm) + (motor.base)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-(motor.size/2 - motor.wall)) - (-(motor.size/2))",
+      "(motor.size/2) - (-(motor.size/2))",
+      "(motor.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(motor.size/2)) + (-(motor.size/2 - motor.wall))) / 2",
+      "((-(motor.size/2)) + (motor.size/2)) / 2",
+      "((4.4 mm) + (motor.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(motor.size/2) - (-(motor.size/2))",
+      "(-(motor.size/2 - motor.wall)) - (-(motor.size/2))",
+      "(motor.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(motor.size/2)) + (motor.size/2)) / 2",
+      "((-(motor.size/2)) + (-(motor.size/2 - motor.wall))) / 2",
+      "((4.4 mm) + (motor.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(-((motor.size/2 - motor.wall) - 0.4 mm) + 1.6 mm) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(4.4 mm) - (motor.base)"
+     ],
+     "at": [
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (-((motor.size/2 - motor.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((motor.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(-((motor.size/2 - motor.wall) - 0.4 mm) + 1.6 mm) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(4.4 mm) - (motor.base)"
+     ],
+     "at": [
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (-((motor.size/2 - motor.wall) - 0.4 mm) + 1.6 mm)) / 2",
+      "((motor.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(motor.size/2) - ((motor.size/2 - motor.wall))",
+      "(motor.size/2) - (-(motor.size/2))",
+      "(motor.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "(((motor.size/2 - motor.wall)) + (motor.size/2)) / 2",
+      "((-(motor.size/2)) + (motor.size/2)) / 2",
+      "((4.4 mm) + (motor.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(motor.size/2) - (-(motor.size/2))",
+      "(motor.size/2) - ((motor.size/2 - motor.wall))",
+      "(motor.tall) - (4.4 mm)"
+     ],
+     "at": [
+      "((-(motor.size/2)) + (motor.size/2)) / 2",
+      "(((motor.size/2 - motor.wall)) + (motor.size/2)) / 2",
+      "((4.4 mm) + (motor.tall)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (((motor.size/2 - motor.wall) - 0.4 mm) - 1.6 mm)",
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(4.4 mm) - (motor.base)"
+     ],
+     "at": [
+      "((((motor.size/2 - motor.wall) - 0.4 mm) - 1.6 mm) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((motor.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (-((motor.size/2 - motor.wall) - 0.4 mm))",
+      "(((motor.size/2 - motor.wall) - 0.4 mm)) - (((motor.size/2 - motor.wall) - 0.4 mm) - 1.6 mm)",
+      "(4.4 mm) - (motor.base)"
+     ],
+     "at": [
+      "((-((motor.size/2 - motor.wall) - 0.4 mm)) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((((motor.size/2 - motor.wall) - 0.4 mm) - 1.6 mm) + (((motor.size/2 - motor.wall) - 0.4 mm))) / 2",
+      "((motor.base) + (4.4 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((motor.size/2 - motor.wall)) - (-(motor.size/2 - motor.wall))",
+      "(motor.y1b + motor.rib) - (motor.y1b)",
+      "((motor.tall - motor.nest)) - (motor.base)"
+     ],
+     "at": [
+      "((-(motor.size/2 - motor.wall)) + ((motor.size/2 - motor.wall))) / 2",
+      "((motor.y1b) + (motor.y1b + motor.rib)) / 2",
+      "((motor.base) + ((motor.tall - motor.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(motor.spares_b + motor.rib) - (motor.spares_b)",
+      "(motor.y1b) - (motor.y1a)",
+      "((motor.tall - motor.nest)) - (motor.base)"
+     ],
+     "at": [
+      "((motor.spares_b) + (motor.spares_b + motor.rib)) / 2",
+      "((motor.y1a) + (motor.y1b)) / 2",
+      "((motor.base) + ((motor.tall - motor.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "((motor.size/2 - motor.wall)) - (-(motor.size/2 - motor.wall))",
+      "(motor.y2b + motor.rib) - (motor.y2b)",
+      "((motor.tall - motor.nest)) - (motor.base)"
+     ],
+     "at": [
+      "((-(motor.size/2 - motor.wall)) + ((motor.size/2 - motor.wall))) / 2",
+      "((motor.y2b) + (motor.y2b + motor.rib)) / 2",
+      "((motor.base) + ((motor.tall - motor.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(motor.motor_b + motor.rib) - (motor.motor_b)",
+      "(motor.y2b) - (motor.y2a)",
+      "((motor.tall - motor.nest)) - (motor.base)"
+     ],
+     "at": [
+      "((motor.motor_b) + (motor.motor_b + motor.rib)) / 2",
+      "((motor.y2a) + (motor.y2b)) / 2",
+      "((motor.base) + ((motor.tall - motor.nest))) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(motor.project_b + motor.rib) - (motor.project_b)",
+      "(motor.y3b) - (motor.y3a)",
+      "((motor.tall - motor.nest)) - (motor.base)"
+     ],
+     "at": [
+      "((motor.project_b) + (motor.project_b + motor.rib)) / 2",
+      "((motor.y3a) + (motor.y3b)) / 2",
+      "((motor.base) + ((motor.tall - motor.nest))) / 2"
+     ]
+    }
+   ],
+   "lid": [
+    {
+     "box": [
+      "lid.size",
+      "lid.size",
+      "lid.thick"
+     ],
+     "at": [
+      0,
+      0,
+      "lid.thick / 2"
+     ]
+    },
+    {
+     "box": [
+      "lid.out",
+      "lid.out",
+      "lid.drop"
+     ],
+     "at": [
+      0,
+      0,
+      "-lid.drop / 2"
+     ]
+    }
+   ],
+   "lid_art": []
+  }
+ },
+ "props": {
+  "plates": {
+   "shapes": [
+    {
+     "box": [
+      "63.8 mm",
+      "15.8 mm",
+      "3.2 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "1.6 mm"
+     ],
+     "color": "#f1f0ea",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    }
+   ],
+   "mass": "3 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.long_plates_a + bricks.long_plates_b) / 2 + 0 mm",
+      "(bricks.y1a + bricks.y1b) / 2 + 0 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "wide": {
+   "shapes": [
+    {
+     "box": [
+      "47.8 mm",
+      "31.8 mm",
+      "3.2 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "1.6 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "-12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "-12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "-12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "-12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "-12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "-12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "-4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "4.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "12.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    }
+   ],
+   "mass": "5 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.wide_plates_a + bricks.wide_plates_b) / 2 + -18 mm",
+      "(bricks.y1a + bricks.y1b) / 2 + 0 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "flat": {
+   "shapes": [
+    {
+     "box": [
+      "31.8 mm",
+      "7.8 mm",
+      "3.2 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "1.6 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.short_plates_a + bricks.short_plates_b) / 2 + 0 mm",
+      "(bricks.y2a + bricks.y2b) / 2 + 5 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.short_plates_a + bricks.short_plates_b) / 2 + 0 mm",
+      "(bricks.y2a + bricks.y2b) / 2 + -6 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "small": {
+   "shapes": [
+    {
+     "box": [
+      "15.8 mm",
+      "7.8 mm",
+      "3.2 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "1.6 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.tiny_a + bricks.tiny_b) / 2 + -9 mm",
+      "(bricks.y2a + bricks.y2b) / 2 + 4 mm",
+      "bricks.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "20 deg"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.tiny_a + bricks.tiny_b) / 2 + 8 mm",
+      "(bricks.y2a + bricks.y2b) / 2 + -4 mm",
+      "bricks.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "-30 deg"
+     ]
+    }
+   ]
+  },
+  "brick": {
+   "shapes": [
+    {
+     "box": [
+      "31.8 mm",
+      "15.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#f1f0ea",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#f1f0ea",
+     "ghost": true
+    }
+   ],
+   "mass": "3 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.bricks_a + bricks.bricks_b) / 2 + 0 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + 8 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.bricks_a + bricks.bricks_b) / 2 + 0 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + -10 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "joint": {
+   "shapes": [
+    {
+     "box": [
+      "15.8 mm",
+      "15.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    }
+   ],
+   "mass": "2 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.joints_a + bricks.joints_b) / 2 + -20 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + 5 mm",
+      "bricks.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "20 deg"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.joints_a + bricks.joints_b) / 2 + 4 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + -6 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.joints_a + bricks.joints_b) / 2 + 22 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + 8 mm",
+      "bricks.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "40 deg"
+     ]
+    }
+   ]
+  },
+  "clear": {
+   "shapes": [
+    {
+     "box": [
+      "7.8 mm",
+      "31.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#8fd6dc",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-12.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#8fd6dc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#8fd6dc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "4.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#8fd6dc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "12.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#8fd6dc",
+     "ghost": true
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.clear_parts_a + bricks.clear_parts_b) / 2 + -5 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + 0 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.clear_parts_a + bricks.clear_parts_b) / 2 + 6 mm",
+      "(bricks.y3a + bricks.y3b) / 2 + 0 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "slope": {
+   "shapes": [
+    {
+     "box": [
+      "15.8 mm",
+      "7.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "0.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "0.0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "ghost": true
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.slopes_a + bricks.slopes_b) / 2 + -14 mm",
+      "(bricks.y4a + bricks.y4b) / 2 + 4 mm",
+      "bricks.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "30 deg"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.slopes_a + bricks.slopes_b) / 2 + 12 mm",
+      "(bricks.y4a + bricks.y4b) / 2 + -4 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "curve": {
+   "shapes": [
+    {
+     "box": [
+      "15.8 mm",
+      "15.8 mm",
+      "6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "3.0 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "-4.0 mm",
+      "6.8 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "4.0 mm",
+      "6.8 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "-4.0 mm",
+      "6.8 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "4.0 mm",
+      "6.8 mm"
+     ],
+     "color": "#1f56b8",
+     "ghost": true
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "bricks",
+      "(bricks.curves_a + bricks.curves_b) / 2 + -14 mm",
+      "(bricks.y4a + bricks.y4b) / 2 + 0 mm",
+      "bricks.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "bricks",
+      "(bricks.curves_a + bricks.curves_b) / 2 + 14 mm",
+      "(bricks.y4a + bricks.y4b) / 2 + 2 mm",
+      "bricks.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "15 deg"
+     ]
+    }
+   ]
+  },
+  "beam14": {
+   "shapes": [
+    {
+     "box": [
+      "111.8 mm",
+      "7.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-52.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-44.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-36.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "36.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "44.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "52.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#ef7d1a",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-48.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-40.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-32.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-24.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-8.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "8.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "24.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "32.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "40.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "48.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    }
+   ],
+   "mass": "8 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.long_beams_a + mechanics.long_beams_b) / 2 + 0 mm",
+      "(mechanics.y1a + mechanics.y1b) / 2 + -7 mm",
+      "mechanics.base + 1 mm"
+     ]
+    }
+   ]
+  },
+  "beam10": {
+   "shapes": [
+    {
+     "box": [
+      "79.8 mm",
+      "7.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-36.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "36.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-32.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-24.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-8.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "8.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "24.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "32.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    }
+   ],
+   "mass": "6 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.long_beams_a + mechanics.long_beams_b) / 2 + 0 mm",
+      "(mechanics.y1a + mechanics.y1b) / 2 + 7 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "axle10": {
+   "shapes": [
+    {
+     "cylinder": [
+      "4.8 mm",
+      "80 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "2.4 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#33363b",
+     "material": "ABS"
+    }
+   ],
+   "mass": "2 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.long_axles_a + mechanics.long_axles_b) / 2 + 0 mm",
+      "(mechanics.y2a + mechanics.y2b) / 2 + 0 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "axle5": {
+   "shapes": [
+    {
+     "cylinder": [
+      "4.8 mm",
+      "40 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "2.4 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#8d9196",
+     "material": "ABS"
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.short_axles_a + mechanics.short_axles_b) / 2 + 0 mm",
+      "(mechanics.y2a + mechanics.y2b) / 2 + 4 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.short_axles_a + mechanics.short_axles_b) / 2 + 0 mm",
+      "(mechanics.y2a + mechanics.y2b) / 2 + -5 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "beam6": {
+   "shapes": [
+    {
+     "box": [
+      "47.8 mm",
+      "7.8 mm",
+      "9.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.8 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "0 mm",
+      "10.4 mm"
+     ],
+     "color": "#1f56b8",
+     "material": "ABS",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-8.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "8.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.0 mm",
+      "0 mm",
+      "5.6 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#15171a",
+     "ghost": true
+    }
+   ],
+   "mass": "4 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.short_beams_a + mechanics.short_beams_b) / 2 + 0 mm",
+      "(mechanics.y3a + mechanics.y3b) / 2 + 8 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.short_beams_a + mechanics.short_beams_b) / 2 + 0 mm",
+      "(mechanics.y3a + mechanics.y3b) / 2 + -8 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "pin": {
+   "shapes": [
+    {
+     "cylinder": [
+      "4.8 mm",
+      "16 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "2.4 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#1f56b8",
+     "material": "ABS"
+    }
+   ],
+   "mass": "0.5 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.pins_a + mechanics.pins_b) / 2 + 0 mm",
+      "(mechanics.y4a + mechanics.y4b) / 2 + 8 mm",
+      "mechanics.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.pins_a + mechanics.pins_b) / 2 + 0 mm",
+      "(mechanics.y4a + mechanics.y4b) / 2 + -10 mm",
+      "mechanics.base + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "60 deg"
+     ]
+    }
+   ]
+  },
+  "gear": {
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.0 mm"
+     ],
+     "color": "#8d9196",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "9.0 mm",
+      "8.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.0 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    }
+   ],
+   "mass": "1 g",
+   "copies": [
+    {
+     "at": [
+      "mechanics",
+      "(mechanics.small_gears_a + mechanics.small_gears_b) / 2 + 0 mm",
+      "(mechanics.y4a + mechanics.y4b) / 2 + 8 mm",
+      "mechanics.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "sprocket": {
+   "shapes": [
+    {
+     "cylinder": [
+      "43 mm",
+      "14 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "7.0 mm"
+     ],
+     "color": "#f1f0ea",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "19.35 mm",
+      "14.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "7.0 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    }
+   ],
+   "mass": "8 g",
+   "copies": [
+    {
+     "at": [
+      "drive",
+      "(drive.wheels_a + drive.wheels_b) / 2 + -22 mm",
+      "(drive.y1a + drive.y1b) / 2 + -20 mm",
+      "drive.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "drive",
+      "(drive.wheels_a + drive.wheels_b) / 2 + 22 mm",
+      "(drive.y1a + drive.y1b) / 2 + 20 mm",
+      "drive.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "gear40": {
+   "shapes": [
+    {
+     "cylinder": [
+      "37 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.0 mm"
+     ],
+     "color": "#8d9196",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "16.650000000000002 mm",
+      "8.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "4.0 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    }
+   ],
+   "mass": "6 g",
+   "copies": [
+    {
+     "at": [
+      "drive",
+      "(drive.big_gears_a + drive.big_gears_b) / 2 + 0 mm",
+      "(drive.y2a + drive.y2b) / 2 + 10 mm",
+      "drive.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "disc": {
+   "shapes": [
+    {
+     "cylinder": [
+      "31 mm",
+      "4 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "2.0 mm"
+     ],
+     "color": "#8fd6dc",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "13.950000000000001 mm",
+      "4.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "2.0 mm"
+     ],
+     "color": "#33363b",
+     "ghost": true
+    }
+   ],
+   "mass": "2 g",
+   "copies": [
+    {
+     "at": [
+      "drive",
+      "(drive.discs_a + drive.discs_b) / 2 + 0 mm",
+      "(drive.y2a + drive.y2b) / 2 + 10 mm",
+      "drive.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "track": {
+   "shapes": [
+    {
+     "box": [
+      "40 mm",
+      "14 mm",
+      "4 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "3 mm"
+     ],
+     "color": "#33363b",
+     "material": "ABS"
+    }
+   ],
+   "mass": "2 g",
+   "copies": [
+    {
+     "at": [
+      "drive",
+      "(drive.tracks_a + drive.tracks_b) / 2 + 0 mm",
+      "(-(drive.size/2 - drive.wall) + -drive.rib / 2) / 2 + -24 mm",
+      "drive.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "drive",
+      "(drive.tracks_a + drive.tracks_b) / 2 + 0 mm",
+      "(-(drive.size/2 - drive.wall) + -drive.rib / 2) / 2 + 0 mm",
+      "drive.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "drive",
+      "(drive.tracks_a + drive.tracks_b) / 2 + 0 mm",
+      "(-(drive.size/2 - drive.wall) + -drive.rib / 2) / 2 + 24 mm",
+      "drive.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "drive",
+      "(drive.tracks_a + drive.tracks_b) / 2 + 0 mm",
+      "(drive.rib / 2 + (drive.size/2 - drive.wall)) / 2 + -24 mm",
+      "drive.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "drive",
+      "(drive.tracks_a + drive.tracks_b) / 2 + 0 mm",
+      "(drive.rib / 2 + (drive.size/2 - drive.wall)) / 2 + 0 mm",
+      "drive.base + 0.5 mm"
+     ]
+    },
+    {
+     "at": [
+      "drive",
+      "(drive.tracks_a + drive.tracks_b) / 2 + 0 mm",
+      "(drive.rib / 2 + (drive.size/2 - drive.wall)) / 2 + 24 mm",
+      "drive.base + 0.5 mm"
+     ]
+    }
+   ]
+  },
+  "block": {
+   "shapes": [
+    {
+     "box": [
+      "111.8 mm",
+      "39.2 mm",
+      "31.8 mm"
+     ],
+     "round": "2 mm",
+     "at": [
+      "0 mm",
+      "-0.9 mm",
+      "15.9 mm"
+     ],
+     "color": "#b4b8bc",
+     "material": "ABS"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-52.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-52.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-52.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-52.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-44.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-44.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-44.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-44.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-36.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-36.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-36.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-36.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-28.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-20.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-12.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-4.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "4.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "12.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "20.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "28.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "36.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "36.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "36.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "36.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "44.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "44.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "44.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "44.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "52.0 mm",
+      "19.5 mm",
+      "3.9000000000000004 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "52.0 mm",
+      "19.5 mm",
+      "11.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "52.0 mm",
+      "19.5 mm",
+      "19.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "52.0 mm",
+      "19.5 mm",
+      "27.9 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b4b8bc",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "28 mm",
+      "-14 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "28 mm",
+      "-6 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "28 mm",
+      "2 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "28 mm",
+      "10 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "36 mm",
+      "-14 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "36 mm",
+      "-6 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "36 mm",
+      "2 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "36 mm",
+      "10 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "44 mm",
+      "-14 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "44 mm",
+      "-6 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "44 mm",
+      "2 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "44 mm",
+      "10 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "52 mm",
+      "-14 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "52 mm",
+      "-6 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "52 mm",
+      "2 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.9 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "52 mm",
+      "10 mm",
+      "31.7 mm"
+     ],
+     "color": "#3a3d40",
+     "ghost": true
+    },
+    {
+     "box": [
+      "3 mm",
+      "38 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "-52 mm",
+      "-1 mm",
+      "31.7 mm"
+     ],
+     "color": "#2f7bff",
+     "ghost": true
+    }
+   ],
+   "mass": "110 g",
+   "copies": [
+    {
+     "at": [
+      "motor",
+      "(motor.motor_a + motor.motor_b) / 2 + 0 mm",
+      "(motor.y2a + motor.y2b) / 2 + 0 mm",
+      "motor.base + 0.3 mm"
+     ]
+    }
+   ]
+  },
+  "battery": {
+   "shapes": [
+    {
+     "cylinder": [
+      "14.3 mm",
+      "49 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "7.2 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#e07a2c",
+     "material": "steel"
+    }
+   ],
+   "mass": "23 g",
+   "copies": [
+    {
+     "at": [
+      "motor",
+      "(motor.batteries_a + motor.batteries_b) / 2 + 0 mm",
+      "(motor.y1a + motor.y1b) / 2 + -15 mm",
+      "motor.base + 0.3 mm"
+     ]
+    },
+    {
+     "at": [
+      "motor",
+      "(motor.batteries_a + motor.batteries_b) / 2 + 0 mm",
+      "(motor.y1a + motor.y1b) / 2 + 1 mm",
+      "motor.base + 0.3 mm"
+     ]
+    }
+   ]
+  }
+ },
+ "grips": {
+  "block": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "24 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "lid": {
+   "kind": "edge",
+   "at": [
+    "0 mm",
+    "-80 mm",
+    "1 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "bricks": {
+   "kind": "edge",
+   "at": [
+    "0 mm",
+    "-83 mm",
+    "38 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-12 deg",
+   "38 deg"
+  ],
+  "at": [
+   "0 mm",
+   "0 mm",
+   "80 mm"
+  ],
+  "span": "500 mm"
+ },
+ "scenes": [
+  {
+   "title": "Открыть сортер",
+   "duration": "9 s",
+   "expect": [
+    "design stays upright",
+    "lid on floor",
+    "bricks on floor",
+    "mechanics on drive",
+    "plates on bricks",
+    "brick on bricks",
+    "beam10 on mechanics",
+    "gear on mechanics"
+   ],
+   "inputs": [
+    "160 mm <= drive.size <= 172 mm",
+    "40 mm <= drive.tall <= 46 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2 s",
+     "carry": "lid",
+     "hand": false,
+     "to": [
+      "-205 mm",
+      "0 mm",
+      "4 mm"
+     ],
+     "lift": "60 mm",
+     "button": "Снять крышку"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2 s",
+     "camera": {
+      "from": [
+       "-8 deg",
+       "48 deg"
+      ],
+      "at": [
+       "0 mm",
+       "0 mm",
+       "50 mm"
+      ],
+      "span": "640 mm"
+     }
+    },
+    {
+     "t": "3.6 s",
+     "for": "3 s",
+     "carry": "bricks",
+     "hand": false,
+     "to": [
+      "200 mm",
+      "0 mm",
+      "1.5 mm"
+     ],
+     "lift": "60 mm",
+     "button": "Снять верхний лоток"
+    },
+    {
+     "t": "3.6 s",
+     "for": "2 s",
+     "camera": {
+      "from": [
+       "0 deg",
+       "55 deg"
+      ],
+      "at": [
+       "0 mm",
+       "-10 mm",
+       "40 mm"
+      ],
+      "span": "650 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Достать мотор",
+   "duration": "11 s",
+   "expect": [
+    "design stays upright",
+    "drive on floor",
+    "mechanics on floor",
+    "bricks on floor",
+    "block on floor"
+   ],
+   "inputs": [
+    "160 mm <= drive.size <= 172 mm",
+    "40 mm <= drive.tall <= 46 mm",
+    "motor.block_l >= 112 mm",
+    "motor.block_h >= 41 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.4 s",
+     "carry": "lid",
+     "hand": false,
+     "to": [
+      "-205 mm",
+      "95 mm",
+      "4 mm"
+     ],
+     "lift": "40 mm",
+     "button": "Снять верхние лотки"
+    },
+    {
+     "t": "0.5 s",
+     "for": "3 s",
+     "camera": {
+      "from": [
+       "0 deg",
+       "58 deg"
+      ],
+      "at": [
+       "0 mm",
+       "0 mm",
+       "20 mm"
+      ],
+      "span": "800 mm"
+     }
+    },
+    {
+     "t": "2.1 s",
+     "for": "1.6 s",
+     "carry": "bricks",
+     "hand": false,
+     "to": [
+      "205 mm",
+      "95 mm",
+      "1.5 mm"
+     ],
+     "lift": "40 mm"
+    },
+    {
+     "t": "3.9 s",
+     "for": "1.6 s",
+     "carry": "mechanics",
+     "hand": false,
+     "to": [
+      "-205 mm",
+      "-95 mm",
+      "1.5 mm"
+     ],
+     "lift": "40 mm"
+    },
+    {
+     "t": "5.7 s",
+     "for": "1.6 s",
+     "carry": "drive",
+     "hand": false,
+     "to": [
+      "205 mm",
+      "-95 mm",
+      "1.5 mm"
+     ],
+     "lift": "40 mm"
+    },
+    {
+     "t": "8 s",
+     "for": "1.8 s",
+     "carry": "block",
+     "hand": false,
+     "to": [
+      "0 mm",
+      "-140 mm",
+      "2 mm"
+     ],
+     "lift": "50 mm",
+     "button": "Достать моторный блок"
+    }
+   ]
+  }
+ ]
+}

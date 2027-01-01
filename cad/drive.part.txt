@@ -1,0 +1,88 @@
+partdown 3
+part "Лоток 3 Ходовая" {
+  material "PLA"
+  color "#ef7d1a"
+  made by print(walls: 3, infill: 15, supports: false)
+  or made by print(walls: 3, infill: 15, supports: false), material "PETG"
+
+  param size = 168 mm in 150..172 mm "Сторона лотка"
+  param tall = 42 mm in 30..60 mm "Высота лотка"
+  param wall = 2 mm in 1.2..2.4 mm "Наружная стенка"
+  param rib = 1.2 mm in 0.8..2 mm "Перегородка"
+  param base = 1.6 mm in 1.2..2.4 mm "Дно"
+  param nest = 2.5 mm in 2..4 mm "Глубина посадки лотков"
+  param tracks_w = 72 mm in 40..110 mm "Траки: ширина"
+  param row1 = 90 mm in 24..110 mm "Ряд 1 от края: глубина"
+  param big_gears_w = 46 mm in 20..130 mm "Большие шестерни: ширина"
+  param slope = 3.6 mm in 3.4..3.9 mm "Скос у дна"
+  let half = size / 2
+  let inner = size - 2 * wall
+  let x0 = -half + wall + tracks_w + rib
+  let x1 = half - wall
+  let y1a = -half + wall
+  let y1b = y1a + row1
+  let wheels_a = x0
+  let wheels_b = x1
+  let y2a = y1b + rib
+  let y2b = half - wall
+  let big_gears_a = x0
+  let big_gears_b = big_gears_a + big_gears_w
+  let discs_a = big_gears_b + rib
+  let discs_b = x1
+  let tracks_a = -half + wall
+  let tracks_b = tracks_a + tracks_w
+
+  // The whole tray as one block, above its foot
+  sketch plan on xy { outline = rect(size, size, corner: 7 mm) }
+  body = extrude(plan, tall - 2.4 mm, from: 2.4 mm)
+  // why: a 45 degree step prints without supports and leaves a groove for fingers between stacked trays
+  step = chamfer(edges(body.bottom, body.sides), wall + 0.3 mm)
+  // The foot drops inside the rim of the tray below, with 0.4 mm to spare on each side
+  sketch foot_plan on xy { outline = rect(size - 2 * wall - 0.8 mm, size - 2 * wall - 0.8 mm, corner: 5 mm) }
+  foot = extrude(foot_plan, 3 mm)
+  // why: dividers stop below the rim, so the tray above rests on them and closes every compartment
+  sketch rim_plan on body.top { outline = rect(inner, inner, corner: 5.4 mm) }
+  rim = cut(rim_plan, depth: nest)
+  // One pocket for each kind of part
+  sketch cells_plan on xy(tall - nest) {
+    tracks_left = rect(tracks_b - tracks_a, -rib / 2 - (-half + wall), center: [(tracks_a + tracks_b) / 2, (-half + wall + -rib / 2) / 2], corner: 4 mm)
+    tracks_right = rect(tracks_b - tracks_a, half - wall - (rib / 2), center: [(tracks_a + tracks_b) / 2, (rib / 2 + half - wall) / 2], corner: 4 mm)
+    wheels = rect(wheels_b - wheels_a, y1b - (y1a), center: [(wheels_a + wheels_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    big_gears = rect(big_gears_b - big_gears_a, y2b - (y2a), center: [(big_gears_a + big_gears_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    discs = rect(discs_b - discs_a, y2b - (y2a), center: [(discs_a + discs_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+  }
+  // why: the divider halfway along the longest wall props it against knocks
+  cells = cut(cells_plan, depth: tall - nest - base - slope)
+  // why: sloped floor edges help to scoop parts out, and keep the wall thick where the foot steps in
+  sketch scoop_plan on xy(base + slope) {
+    tracks_left_low = rect(tracks_b - tracks_a, -rib / 2 - (-half + wall), center: [(tracks_a + tracks_b) / 2, (-half + wall + -rib / 2) / 2], corner: 4 mm)
+    tracks_right_low = rect(tracks_b - tracks_a, half - wall - (rib / 2), center: [(tracks_a + tracks_b) / 2, (rib / 2 + half - wall) / 2], corner: 4 mm)
+    wheels_low = rect(wheels_b - wheels_a, y1b - (y1a), center: [(wheels_a + wheels_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    big_gears_low = rect(big_gears_b - big_gears_a, y2b - (y2a), center: [(big_gears_a + big_gears_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    discs_low = rect(discs_b - discs_a, y2b - (y2a), center: [(discs_a + discs_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+  }
+  scoop = cut(scoop_plan, depth: slope, draft: 45 deg)
+  // Names on the floors, seen when a compartment is empty
+  sketch names_plan on xy(base) {
+    tracks_left_name = move(stroke([[-2.55 mm, -17.45 mm], [-2.55 mm, -14.04 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -15.75 mm], [2.55 mm, -15.75 mm]], width: 0.9 mm) + stroke([[2.55 mm, -11.88 mm], [-2.55 mm, -11.88 mm], [-2.55 mm, -9.34 mm], [-1.70 mm, -8.48 mm], [-0.85 mm, -8.48 mm], [0.00 mm, -9.34 mm], [0.00 mm, -11.88 mm]], width: 0.9 mm) + stroke([[2.55 mm, -6.32 mm], [-0.85 mm, -6.32 mm], [-2.55 mm, -4.62 mm], [-0.85 mm, -2.92 mm], [2.55 mm, -2.92 mm]], width: 0.9 mm) + stroke([[0.85 mm, -6.32 mm], [0.85 mm, -2.92 mm]], width: 0.9 mm) + stroke([[2.55 mm, -0.77 mm], [-2.55 mm, -0.77 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 2.63 mm], [0.34 mm, -0.77 mm]], width: 0.9 mm) + stroke([[-0.51 mm, 0.25 mm], [2.55 mm, 2.63 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 4.80 mm], [2.55 mm, 4.80 mm]], width: 0.9 mm) + stroke([[2.29 mm, 4.92 mm], [-2.29 mm, 8.07 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 8.20 mm], [2.55 mm, 8.20 mm]], width: 0.9 mm) + stroke([[2.55 mm, 14.05 mm], [1.70 mm, 14.90 mm], [-2.55 mm, 14.90 mm], [-2.55 mm, 17.45 mm], [2.55 mm, 17.45 mm]], width: 0.9 mm), by: [(tracks_a + tracks_b) / 2, (-half + wall + -rib / 2) / 2])
+    tracks_right_name = move(stroke([[-2.55 mm, -17.45 mm], [-2.55 mm, -14.04 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -15.75 mm], [2.55 mm, -15.75 mm]], width: 0.9 mm) + stroke([[2.55 mm, -11.88 mm], [-2.55 mm, -11.88 mm], [-2.55 mm, -9.34 mm], [-1.70 mm, -8.48 mm], [-0.85 mm, -8.48 mm], [0.00 mm, -9.34 mm], [0.00 mm, -11.88 mm]], width: 0.9 mm) + stroke([[2.55 mm, -6.32 mm], [-0.85 mm, -6.32 mm], [-2.55 mm, -4.62 mm], [-0.85 mm, -2.92 mm], [2.55 mm, -2.92 mm]], width: 0.9 mm) + stroke([[0.85 mm, -6.32 mm], [0.85 mm, -2.92 mm]], width: 0.9 mm) + stroke([[2.55 mm, -0.77 mm], [-2.55 mm, -0.77 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 2.63 mm], [0.34 mm, -0.77 mm]], width: 0.9 mm) + stroke([[-0.51 mm, 0.25 mm], [2.55 mm, 2.63 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 4.80 mm], [2.55 mm, 4.80 mm]], width: 0.9 mm) + stroke([[2.29 mm, 4.92 mm], [-2.29 mm, 8.07 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 8.20 mm], [2.55 mm, 8.20 mm]], width: 0.9 mm) + stroke([[2.55 mm, 14.05 mm], [-2.55 mm, 14.05 mm], [-2.55 mm, 17.45 mm], [2.55 mm, 17.45 mm]], width: 0.9 mm), by: [(tracks_a + tracks_b) / 2, (rib / 2 + half - wall) / 2])
+    wheels_name = move(stroke([[-15.39 mm, -2.55 mm], [-15.39 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-11.99 mm, 2.55 mm], [-15.39 mm, -0.34 mm]], width: 0.9 mm) + stroke([[-14.37 mm, 0.51 mm], [-11.99 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-8.98 mm, -2.55 mm], [-7.28 mm, -2.55 mm], [-6.43 mm, -1.70 mm], [-6.43 mm, 1.70 mm], [-7.28 mm, 2.55 mm], [-8.98 mm, 2.55 mm], [-9.83 mm, 1.70 mm], [-9.83 mm, -1.70 mm], [-8.98 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-4.27 mm, -2.55 mm], [-3.42 mm, -1.70 mm], [-3.42 mm, 2.55 mm], [-0.87 mm, 2.55 mm], [-0.87 mm, -2.55 mm]], width: 0.9 mm) + stroke([[4.27 mm, -2.55 mm], [1.29 mm, -2.55 mm], [1.29 mm, 2.55 mm], [4.27 mm, 2.55 mm]], width: 0.9 mm) + stroke([[1.29 mm, 0.00 mm], [3.84 mm, 0.00 mm]], width: 0.9 mm) + stroke([[1.80 mm, 3.91 mm], [2.14 mm, 3.91 mm]], width: 0.9 mm) + stroke([[3.50 mm, 3.91 mm], [3.84 mm, 3.91 mm]], width: 0.9 mm) + stroke([[9.83 mm, -1.70 mm], [8.98 mm, -2.55 mm], [7.28 mm, -2.55 mm], [6.43 mm, -1.70 mm], [6.43 mm, 1.70 mm], [7.28 mm, 2.55 mm], [8.98 mm, 2.55 mm], [9.83 mm, 1.70 mm]], width: 0.9 mm) + stroke([[11.99 mm, -2.55 mm], [11.99 mm, 0.85 mm], [13.69 mm, 2.55 mm], [15.39 mm, 0.85 mm], [15.39 mm, -2.55 mm]], width: 0.9 mm) + stroke([[11.99 mm, -0.85 mm], [15.39 mm, -0.85 mm]], width: 0.9 mm), by: [(wheels_a + wheels_b) / 2, (y1a + y1b) / 2])
+    big_gears_name = move(stroke([[-2.35 mm, -19.80 mm], [2.35 mm, -19.80 mm], [2.35 mm, -15.88 mm], [-2.35 mm, -15.88 mm]], width: 0.9 mm) + stroke([[2.35 mm, -17.84 mm], [-2.35 mm, -17.84 mm]], width: 0.9 mm) + stroke([[2.35 mm, -11.07 mm], [2.35 mm, -13.81 mm], [-2.35 mm, -13.81 mm], [-2.35 mm, -11.07 mm]], width: 0.9 mm) + stroke([[0.00 mm, -13.81 mm], [0.00 mm, -11.46 mm]], width: 0.9 mm) + stroke([[1.57 mm, -5.86 mm], [2.35 mm, -6.64 mm], [2.35 mm, -8.21 mm], [1.57 mm, -8.99 mm], [-1.57 mm, -8.99 mm], [-2.35 mm, -8.21 mm], [-2.35 mm, -6.64 mm], [-1.57 mm, -5.86 mm]], width: 0.9 mm) + stroke([[-2.35 mm, -3.78 mm], [-2.35 mm, -0.65 mm]], width: 0.9 mm) + stroke([[-2.35 mm, -2.21 mm], [2.35 mm, -2.21 mm]], width: 0.9 mm) + stroke([[2.35 mm, 4.17 mm], [2.35 mm, 1.43 mm], [-2.35 mm, 1.43 mm], [-2.35 mm, 4.17 mm]], width: 0.9 mm) + stroke([[0.00 mm, 1.43 mm], [0.00 mm, 3.78 mm]], width: 0.9 mm) + stroke([[2.35 mm, 6.25 mm], [-2.35 mm, 6.25 mm], [-2.35 mm, 8.60 mm], [-1.57 mm, 9.38 mm], [-0.78 mm, 9.38 mm], [0.00 mm, 8.60 mm], [0.00 mm, 6.25 mm]], width: 0.9 mm) + stroke([[2.35 mm, 11.46 mm], [-2.35 mm, 11.46 mm]], width: 0.9 mm) + stroke([[2.35 mm, 14.59 mm], [-2.35 mm, 14.59 mm]], width: 0.9 mm) + stroke([[0.00 mm, 11.46 mm], [0.00 mm, 14.59 mm]], width: 0.9 mm) + stroke([[-2.35 mm, 16.67 mm], [2.35 mm, 16.67 mm]], width: 0.9 mm) + stroke([[2.11 mm, 16.78 mm], [-2.12 mm, 19.68 mm]], width: 0.9 mm) + stroke([[-2.35 mm, 19.80 mm], [2.35 mm, 19.80 mm]], width: 0.9 mm), by: [(big_gears_a + big_gears_b) / 2, (y2a + y2b) / 2])
+    discs_name = move(stroke([[2.55 mm, -18.63 mm], [-2.55 mm, -18.63 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -15.23 mm], [0.34 mm, -18.63 mm]], width: 0.9 mm) + stroke([[-0.51 mm, -17.61 mm], [2.55 mm, -15.23 mm]], width: 0.9 mm) + stroke([[2.55 mm, -13.07 mm], [-2.55 mm, -13.07 mm], [-2.55 mm, -10.52 mm], [-1.70 mm, -9.67 mm], [-0.85 mm, -9.67 mm], [0.00 mm, -10.52 mm], [0.00 mm, -13.07 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -7.51 mm], [-0.85 mm, -7.51 mm], [0.00 mm, -6.66 mm], [0.00 mm, -4.11 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -4.11 mm], [1.70 mm, -4.11 mm], [2.55 mm, -4.96 mm], [2.55 mm, -7.09 mm]], width: 0.9 mm) + stroke([[2.55 mm, -1.95 mm], [-2.55 mm, -1.95 mm], [-2.55 mm, 1.02 mm]], width: 0.9 mm) + stroke([[2.55 mm, 3.18 mm], [1.70 mm, 4.03 mm], [-2.55 mm, 4.03 mm], [-2.55 mm, 6.58 mm], [2.55 mm, 6.58 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 8.74 mm], [2.55 mm, 8.74 mm], [2.55 mm, 10.95 mm], [1.70 mm, 11.72 mm], [0.42 mm, 11.72 mm], [-0.43 mm, 10.95 mm], [-0.43 mm, 8.74 mm]], width: 0.9 mm) + stroke([[2.55 mm, 13.50 mm], [-2.55 mm, 13.50 mm]], width: 0.9 mm) + stroke([[2.55 mm, 18.64 mm], [2.55 mm, 15.66 mm], [-2.55 mm, 15.66 mm], [-2.55 mm, 18.64 mm]], width: 0.9 mm) + stroke([[0.00 mm, 15.66 mm], [0.00 mm, 18.21 mm]], width: 0.9 mm), by: [(discs_a + discs_b) / 2, (y2a + y2b) / 2])
+  }
+  names = cut(names_plan, depth: 0.6 mm)
+  // The tray name, to read from the front of the stack
+  sketch title_plan on xz(half) { title = stroke([[-46.52 mm, 27.10 mm], [-39.72 mm, 27.10 mm], [-43.12 mm, 23.02 mm], [-41.42 mm, 23.02 mm], [-39.72 mm, 21.32 mm], [-39.72 mm, 18.60 mm], [-41.42 mm, 16.90 mm], [-44.82 mm, 16.90 mm], [-46.52 mm, 18.60 mm]], width: 1.8 mm) + stroke([[-28.02 mm, 16.90 mm], [-21.22 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-28.02 mm, 27.10 mm], [-21.22 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-15.20 mm, 16.90 mm], [-11.80 mm, 16.90 mm], [-10.10 mm, 18.60 mm], [-10.10 mm, 25.40 mm], [-11.80 mm, 27.10 mm], [-15.20 mm, 27.10 mm], [-16.90 mm, 25.40 mm], [-16.90 mm, 18.60 mm], [-15.20 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-5.78 mm, 15.20 mm], [-5.78 mm, 16.90 mm], [2.04 mm, 16.90 mm], [2.04 mm, 15.20 mm]], width: 1.8 mm) + stroke([[-4.42 mm, 16.90 mm], [-3.57 mm, 27.10 mm], [0.68 mm, 27.10 mm], [0.68 mm, 16.90 mm]], width: 1.8 mm) + stroke([[8.06 mm, 16.90 mm], [11.46 mm, 16.90 mm], [13.16 mm, 18.60 mm], [13.16 mm, 25.40 mm], [11.46 mm, 27.10 mm], [8.06 mm, 27.10 mm], [6.36 mm, 25.40 mm], [6.36 mm, 18.60 mm], [8.06 mm, 16.90 mm]], width: 1.8 mm) + stroke([[22.58 mm, 22.34 mm], [24.28 mm, 24.04 mm], [24.28 mm, 25.40 mm], [22.58 mm, 27.10 mm], [17.48 mm, 27.10 mm], [17.48 mm, 16.90 mm], [22.58 mm, 16.90 mm], [24.28 mm, 18.60 mm], [24.28 mm, 20.64 mm], [22.58 mm, 22.34 mm], [17.48 mm, 22.34 mm]], width: 1.8 mm) + stroke([[28.60 mm, 16.90 mm], [28.60 mm, 23.70 mm], [32.00 mm, 27.10 mm], [35.40 mm, 23.70 mm], [35.40 mm, 16.90 mm]], width: 1.8 mm) + stroke([[28.60 mm, 20.30 mm], [35.40 mm, 20.30 mm]], width: 1.8 mm) + stroke([[46.52 mm, 16.90 mm], [46.52 mm, 27.10 mm], [41.42 mm, 27.10 mm], [39.72 mm, 25.40 mm], [39.72 mm, 23.70 mm], [41.42 mm, 22.00 mm], [46.52 mm, 22.00 mm]], width: 1.8 mm) + stroke([[42.78 mm, 22.00 mm], [39.72 mm, 16.90 mm]], width: 1.8 mm) }
+  title = cut(title_plan, depth: 0.5 mm)
+  // why: the kit name runs across all stacked trays. This tray carries its slice, by its place in the stack. Raised, since engraving halved what this wall takes in a knock
+  let level = 1 * (tall - nest)
+  sketch side_plan on yz(half) {
+    letters = stroke([[-71.00 mm, 11.00 mm - level], [-71.00 mm, 72.00 mm - level], [-61.40 mm, 72.00 mm - level], [-56.67 mm, 67.27 mm - level], [-56.67 mm, 53.53 mm - level], [-61.40 mm, 48.80 mm - level], [-71.00 mm, 48.80 mm - level]], width: 6 mm) + stroke([[-64.55 mm, 48.80 mm - level], [-59.50 mm, 48.80 mm - level], [-56.67 mm, 44.54 mm - level], [-56.67 mm, 11.00 mm - level]], width: 6 mm) + stroke([[-39.50 mm, 14.00 mm - level], [-37.06 mm, 14.00 mm - level], [-32.33 mm, 18.73 mm - level], [-32.33 mm, 67.27 mm - level], [-37.06 mm, 72.00 mm - level], [-41.94 mm, 72.00 mm - level], [-46.67 mm, 67.27 mm - level], [-46.67 mm, 18.73 mm - level], [-41.94 mm, 14.00 mm - level], [-39.50 mm, 14.00 mm - level]], width: 6 mm) + stroke([[-22.33 mm, 48.80 mm - level], [-22.33 mm, 72.00 mm - level], [-12.73 mm, 72.00 mm - level], [-8.00 mm, 67.27 mm - level], [-8.00 mm, 53.53 mm - level], [-12.26 mm, 48.80 mm - level]], width: 6 mm) + stroke([[-22.33 mm, 48.80 mm - level], [-12.26 mm, 48.80 mm - level], [-8.00 mm, 44.07 mm - level], [-8.00 mm, 18.73 mm - level], [-12.73 mm, 14.00 mm - level], [-22.33 mm, 14.00 mm - level], [-22.33 mm, 48.80 mm - level]], width: 6 mm) + stroke([[9.17 mm, 14.00 mm - level], [11.60 mm, 14.00 mm - level], [16.33 mm, 18.73 mm - level], [16.33 mm, 67.27 mm - level], [11.60 mm, 72.00 mm - level], [6.73 mm, 72.00 mm - level], [2.00 mm, 67.27 mm - level], [2.00 mm, 18.73 mm - level], [6.73 mm, 14.00 mm - level], [9.17 mm, 14.00 mm - level]], width: 6 mm) + stroke([[23.33 mm, 72.00 mm - level], [43.67 mm, 72.00 mm - level]], width: 6 mm) + stroke([[33.50 mm, 72.00 mm - level], [33.50 mm, 11.00 mm - level]], width: 6 mm) + stroke([[71.00 mm, 75.00 mm - level], [71.00 mm, 18.73 mm - level], [66.27 mm, 14.00 mm - level], [61.40 mm, 14.00 mm - level], [56.67 mm, 18.73 mm - level], [56.67 mm, 24.73 mm - level]], width: 6 mm)
+    slice = rect(size - 14 mm, tall - wall - 2.7 mm, center: [0, (tall + wall + 2.7 mm) / 2])
+    side_name = letters & slice
+  }
+  side_name = extrude(side_plan, 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame next = place(origin: [0, 0, tall - nest], z: [0, 0, 1])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

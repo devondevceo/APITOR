@@ -1,0 +1,18 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2027-01-01T10:29:04.566Z"
+ },
+ "title": "Сортер для Apitor Robot J",
+ "units": "metric",
+ "couldInjure": false,
+ "hideNote": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Build it",
+   "about": "Файлы и порядок печати"
+  }
+ ]
+}

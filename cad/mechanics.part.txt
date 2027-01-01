@@ -1,0 +1,130 @@
+partdown 3
+part "Лоток 2 Механика" {
+  material "PLA"
+  color "#2f6fd0"
+  made by print(walls: 3, infill: 15, supports: false)
+  or made by print(walls: 3, infill: 15, supports: false), material "PETG"
+
+  param size = 168 mm in 150..172 mm "Сторона лотка"
+  param tall = 42 mm in 30..60 mm "Высота лотка"
+  param wall = 2 mm in 1.2..2.4 mm "Наружная стенка"
+  param rib = 1.2 mm in 0.8..2 mm "Перегородка"
+  param base = 1.6 mm in 1.2..2.4 mm "Дно"
+  param nest = 2.5 mm in 2..4 mm "Глубина посадки лотков"
+  param row1 = 36 mm in 24..110 mm "Ряд 1 от края: глубина"
+  param long_beams_w = 118 mm in 20..130 mm "Длинные балки: ширина"
+  param row2 = 30 mm in 24..110 mm "Ряд 2 от края: глубина"
+  param long_axles_w = 90 mm in 20..130 mm "Длинные оси: ширина"
+  param row3 = 46 mm in 24..110 mm "Ряд 3 от края: глубина"
+  param short_beams_w = 68 mm in 20..130 mm "Короткие балки: ширина"
+  param small_wheels_w = 38 mm in 20..130 mm "Ролики: ширина"
+  param small_gears_w = 36 mm in 20..130 mm "Малые шестерни: ширина"
+  param pins_w = 32 mm in 20..130 mm "Пины: ширина"
+  param half_pins_w = 27 mm in 20..130 mm "Короткие пины: ширина"
+  param slope = 3.6 mm in 3.4..3.9 mm "Скос у дна"
+  let half = size / 2
+  let inner = size - 2 * wall
+  let x0 = -half + wall
+  let x1 = half - wall
+  let y1a = -half + wall
+  let y1b = y1a + row1
+  let long_beams_a = x0
+  let long_beams_b = long_beams_a + long_beams_w
+  let pin_holders_a = long_beams_b + rib
+  let pin_holders_b = x1
+  let y2a = y1b + rib
+  let y2b = y2a + row2
+  let long_axles_a = x0
+  let long_axles_b = long_axles_a + long_axles_w
+  let short_axles_a = long_axles_b + rib
+  let short_axles_b = x1
+  let y3a = y2b + rib
+  let y3b = y3a + row3
+  let short_beams_a = x0
+  let short_beams_b = short_beams_a + short_beams_w
+  let bent_beams_a = short_beams_b + rib
+  let bent_beams_b = x1
+  let y4a = y3b + rib
+  let y4b = half - wall
+  let small_wheels_a = x0
+  let small_wheels_b = small_wheels_a + small_wheels_w
+  let small_gears_a = small_wheels_b + rib
+  let small_gears_b = small_gears_a + small_gears_w
+  let pins_a = small_gears_b + rib
+  let pins_b = pins_a + pins_w
+  let half_pins_a = pins_b + rib
+  let half_pins_b = half_pins_a + half_pins_w
+  let bushes_a = half_pins_b + rib
+  let bushes_b = x1
+
+  // The whole tray as one block, above its foot
+  sketch plan on xy { outline = rect(size, size, corner: 7 mm) }
+  body = extrude(plan, tall - 2.4 mm, from: 2.4 mm)
+  // why: a 45 degree step prints without supports and leaves a groove for fingers between stacked trays
+  step = chamfer(edges(body.bottom, body.sides), wall + 0.3 mm)
+  // The foot drops inside the rim of the tray below, with 0.4 mm to spare on each side
+  sketch foot_plan on xy { outline = rect(size - 2 * wall - 0.8 mm, size - 2 * wall - 0.8 mm, corner: 5 mm) }
+  foot = extrude(foot_plan, 3 mm)
+  // why: dividers stop below the rim, so the tray above rests on them and closes every compartment
+  sketch rim_plan on body.top { outline = rect(inner, inner, corner: 5.4 mm) }
+  rim = cut(rim_plan, depth: nest)
+  // One pocket for each kind of part
+  sketch cells_plan on xy(tall - nest) {
+    long_beams = rect(long_beams_b - long_beams_a, y1b - (y1a), center: [(long_beams_a + long_beams_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    pin_holders = rect(pin_holders_b - pin_holders_a, y1b - (y1a), center: [(pin_holders_a + pin_holders_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    long_axles = rect(long_axles_b - long_axles_a, y2b - (y2a), center: [(long_axles_a + long_axles_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    short_axles = rect(short_axles_b - short_axles_a, y2b - (y2a), center: [(short_axles_a + short_axles_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    short_beams = rect(short_beams_b - short_beams_a, y3b - (y3a), center: [(short_beams_a + short_beams_b) / 2, (y3a + y3b) / 2], corner: 4 mm)
+    bent_beams = rect(bent_beams_b - bent_beams_a, y3b - (y3a), center: [(bent_beams_a + bent_beams_b) / 2, (y3a + y3b) / 2], corner: 4 mm)
+    small_wheels = rect(small_wheels_b - small_wheels_a, y4b - (y4a), center: [(small_wheels_a + small_wheels_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    small_gears = rect(small_gears_b - small_gears_a, y4b - (y4a), center: [(small_gears_a + small_gears_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    pins = rect(pins_b - pins_a, y4b - (y4a), center: [(pins_a + pins_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    half_pins = rect(half_pins_b - half_pins_a, y4b - (y4a), center: [(half_pins_a + half_pins_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    bushes = rect(bushes_b - bushes_a, y4b - (y4a), center: [(bushes_a + bushes_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+  }
+  cells = cut(cells_plan, depth: tall - nest - base - slope)
+  // why: sloped floor edges help to scoop parts out, and keep the wall thick where the foot steps in
+  sketch scoop_plan on xy(base + slope) {
+    long_beams_low = rect(long_beams_b - long_beams_a, y1b - (y1a), center: [(long_beams_a + long_beams_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    pin_holders_low = rect(pin_holders_b - pin_holders_a, y1b - (y1a), center: [(pin_holders_a + pin_holders_b) / 2, (y1a + y1b) / 2], corner: 4 mm)
+    long_axles_low = rect(long_axles_b - long_axles_a, y2b - (y2a), center: [(long_axles_a + long_axles_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    short_axles_low = rect(short_axles_b - short_axles_a, y2b - (y2a), center: [(short_axles_a + short_axles_b) / 2, (y2a + y2b) / 2], corner: 4 mm)
+    short_beams_low = rect(short_beams_b - short_beams_a, y3b - (y3a), center: [(short_beams_a + short_beams_b) / 2, (y3a + y3b) / 2], corner: 4 mm)
+    bent_beams_low = rect(bent_beams_b - bent_beams_a, y3b - (y3a), center: [(bent_beams_a + bent_beams_b) / 2, (y3a + y3b) / 2], corner: 4 mm)
+    small_wheels_low = rect(small_wheels_b - small_wheels_a, y4b - (y4a), center: [(small_wheels_a + small_wheels_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    small_gears_low = rect(small_gears_b - small_gears_a, y4b - (y4a), center: [(small_gears_a + small_gears_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    pins_low = rect(pins_b - pins_a, y4b - (y4a), center: [(pins_a + pins_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    half_pins_low = rect(half_pins_b - half_pins_a, y4b - (y4a), center: [(half_pins_a + half_pins_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+    bushes_low = rect(bushes_b - bushes_a, y4b - (y4a), center: [(bushes_a + bushes_b) / 2, (y4a + y4b) / 2], corner: 4 mm)
+  }
+  scoop = cut(scoop_plan, depth: slope, draft: 45 deg)
+  // Names on the floors, seen when a compartment is empty
+  sketch names_plan on xy(base) {
+    long_beams_name = move(stroke([[-22.53 mm, 2.55 mm], [-25.93 mm, 2.55 mm], [-25.93 mm, -2.55 mm], [-23.38 mm, -2.55 mm], [-22.53 mm, -1.70 mm], [-22.53 mm, -0.42 mm], [-23.38 mm, 0.43 mm], [-25.93 mm, 0.43 mm]], width: 0.9 mm) + stroke([[-20.37 mm, -2.55 mm], [-20.37 mm, 0.85 mm], [-18.67 mm, 2.55 mm], [-16.97 mm, 0.85 mm], [-16.97 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-20.37 mm, -0.85 mm], [-16.97 mm, -0.85 mm]], width: 0.9 mm) + stroke([[-14.81 mm, -2.55 mm], [-13.96 mm, -1.70 mm], [-13.96 mm, 2.55 mm], [-11.41 mm, 2.55 mm], [-11.41 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-9.25 mm, -2.55 mm], [-9.25 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-5.85 mm, 2.55 mm], [-9.25 mm, -0.34 mm]], width: 0.9 mm) + stroke([[-8.23 mm, 0.51 mm], [-5.85 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-3.69 mm, 2.55 mm], [-3.69 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-3.56 mm, -2.29 mm], [-0.42 mm, 2.29 mm]], width: 0.9 mm) + stroke([[-0.29 mm, 2.55 mm], [-0.29 mm, -2.55 mm]], width: 0.9 mm) + stroke([[5.56 mm, 1.53 mm], [6.92 mm, 2.55 mm], [6.92 mm, -2.55 mm]], width: 0.9 mm) + stroke([[9.93 mm, -2.55 mm], [11.63 mm, -2.55 mm], [12.48 mm, -1.70 mm], [12.48 mm, 1.70 mm], [11.63 mm, 2.55 mm], [9.93 mm, 2.55 mm], [9.08 mm, 1.70 mm], [9.08 mm, -1.70 mm], [9.93 mm, -2.55 mm]], width: 0.9 mm) + stroke([[14.64 mm, 0.00 mm], [16.85 mm, 0.00 mm]], width: 0.9 mm) + stroke([[19.01 mm, 1.53 mm], [20.37 mm, 2.55 mm], [20.37 mm, -2.55 mm]], width: 0.9 mm) + stroke([[25.25 mm, -2.55 mm], [25.25 mm, 2.55 mm], [22.53 mm, -1.19 mm], [26.10 mm, -1.19 mm]], width: 0.9 mm), by: [(long_beams_a + long_beams_b) / 2, (y1a + y1b) / 2])
+    pin_holders_name = move(stroke([[-10.47 mm, 2.55 mm], [-10.47 mm, 0.85 mm], [-9.62 mm, 0.00 mm], [-7.07 mm, 0.00 mm]], width: 0.9 mm) + stroke([[-7.07 mm, 2.55 mm], [-7.07 mm, -1.70 mm], [-7.92 mm, -2.55 mm], [-10.04 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-4.91 mm, 2.55 mm], [-4.91 mm, -2.55 mm], [-0.66 mm, -2.55 mm], [-0.66 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-2.78 mm, -2.55 mm], [-2.78 mm, 2.55 mm]], width: 0.9 mm) + stroke([[1.50 mm, -2.55 mm], [1.50 mm, 2.55 mm]], width: 0.9 mm) + stroke([[4.90 mm, 2.55 mm], [1.50 mm, -0.34 mm]], width: 0.9 mm) + stroke([[2.52 mm, 0.51 mm], [4.90 mm, -2.55 mm]], width: 0.9 mm) + stroke([[7.06 mm, 2.55 mm], [7.06 mm, -2.55 mm]], width: 0.9 mm) + stroke([[7.19 mm, -2.29 mm], [10.34 mm, 2.29 mm]], width: 0.9 mm) + stroke([[10.46 mm, 2.55 mm], [10.46 mm, -2.55 mm]], width: 0.9 mm), by: [(pin_holders_a + pin_holders_b) / 2, (y1a + y1b) / 2])
+    long_axles_name = move(stroke([[-17.76 mm, -2.55 mm], [-16.06 mm, -2.55 mm], [-15.21 mm, -1.70 mm], [-15.21 mm, 1.70 mm], [-16.06 mm, 2.55 mm], [-17.76 mm, 2.55 mm], [-18.61 mm, 1.70 mm], [-18.61 mm, -1.70 mm], [-17.76 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-9.65 mm, -1.70 mm], [-10.50 mm, -2.55 mm], [-12.20 mm, -2.55 mm], [-13.05 mm, -1.70 mm], [-13.05 mm, 1.70 mm], [-12.20 mm, 2.55 mm], [-10.50 mm, 2.55 mm], [-9.65 mm, 1.70 mm]], width: 0.9 mm) + stroke([[-7.49 mm, 2.55 mm], [-7.49 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-7.36 mm, -2.29 mm], [-4.22 mm, 2.29 mm]], width: 0.9 mm) + stroke([[-4.09 mm, 2.55 mm], [-4.09 mm, -2.55 mm]], width: 0.9 mm) + stroke([[2.61 mm, 0.17 mm], [1.76 mm, 1.02 mm], [1.76 mm, 1.70 mm], [2.61 mm, 2.55 mm], [4.31 mm, 2.55 mm], [5.16 mm, 1.70 mm], [5.16 mm, 1.02 mm], [4.31 mm, 0.17 mm], [2.61 mm, 0.17 mm], [1.76 mm, -0.68 mm], [1.76 mm, -1.70 mm], [2.61 mm, -2.55 mm], [4.31 mm, -2.55 mm], [5.16 mm, -1.70 mm], [5.16 mm, -0.68 mm], [4.31 mm, 0.17 mm]], width: 0.9 mm) + stroke([[7.32 mm, 0.00 mm], [9.53 mm, 0.00 mm]], width: 0.9 mm) + stroke([[11.69 mm, 1.53 mm], [13.05 mm, 2.55 mm], [13.05 mm, -2.55 mm]], width: 0.9 mm) + stroke([[16.06 mm, -2.55 mm], [17.76 mm, -2.55 mm], [18.61 mm, -1.70 mm], [18.61 mm, 1.70 mm], [17.76 mm, 2.55 mm], [16.06 mm, 2.55 mm], [15.21 mm, 1.70 mm], [15.21 mm, -1.70 mm], [16.06 mm, -2.55 mm]], width: 0.9 mm), by: [(long_axles_a + long_axles_b) / 2, (y2a + y2b) / 2])
+    short_axles_name = move(stroke([[-16.00 mm, -2.55 mm], [-14.30 mm, -2.55 mm], [-13.45 mm, -1.70 mm], [-13.45 mm, 1.70 mm], [-14.30 mm, 2.55 mm], [-16.00 mm, 2.55 mm], [-16.85 mm, 1.70 mm], [-16.85 mm, -1.70 mm], [-16.00 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-7.89 mm, -1.70 mm], [-8.74 mm, -2.55 mm], [-10.44 mm, -2.55 mm], [-11.29 mm, -1.70 mm], [-11.29 mm, 1.70 mm], [-10.44 mm, 2.55 mm], [-8.74 mm, 2.55 mm], [-7.89 mm, 1.70 mm]], width: 0.9 mm) + stroke([[-5.73 mm, 2.55 mm], [-5.73 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-5.60 mm, -2.29 mm], [-2.46 mm, 2.29 mm]], width: 0.9 mm) + stroke([[-2.33 mm, 2.55 mm], [-2.33 mm, -2.55 mm]], width: 0.9 mm) + stroke([[3.52 mm, 1.70 mm], [4.37 mm, 2.55 mm], [6.07 mm, 2.55 mm], [6.92 mm, 1.70 mm], [6.92 mm, 0.68 mm], [3.52 mm, -2.55 mm], [6.92 mm, -2.55 mm]], width: 0.9 mm) + stroke([[9.08 mm, 0.00 mm], [11.29 mm, 0.00 mm]], width: 0.9 mm) + stroke([[16.51 mm, 2.55 mm], [14.64 mm, 2.55 mm], [13.45 mm, 1.19 mm], [13.45 mm, -1.70 mm], [14.30 mm, -2.55 mm], [16.00 mm, -2.55 mm], [16.85 mm, -1.70 mm], [16.85 mm, -0.51 mm], [16.00 mm, 0.34 mm], [13.45 mm, 0.34 mm]], width: 0.9 mm), by: [(short_axles_a + short_axles_b) / 2, (y2a + y2b) / 2])
+    short_beams_name = move(stroke([[-19.01 mm, 2.55 mm], [-22.41 mm, 2.55 mm], [-22.41 mm, -2.55 mm], [-19.86 mm, -2.55 mm], [-19.01 mm, -1.70 mm], [-19.01 mm, -0.42 mm], [-19.86 mm, 0.43 mm], [-22.41 mm, 0.43 mm]], width: 0.9 mm) + stroke([[-16.85 mm, -2.55 mm], [-16.85 mm, 0.85 mm], [-15.15 mm, 2.55 mm], [-13.45 mm, 0.85 mm], [-13.45 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-16.85 mm, -0.85 mm], [-13.45 mm, -0.85 mm]], width: 0.9 mm) + stroke([[-11.29 mm, -2.55 mm], [-10.44 mm, -1.70 mm], [-10.44 mm, 2.55 mm], [-7.89 mm, 2.55 mm], [-7.89 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-5.73 mm, -2.55 mm], [-5.73 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-2.33 mm, 2.55 mm], [-5.73 mm, -0.34 mm]], width: 0.9 mm) + stroke([[-4.71 mm, 0.51 mm], [-2.33 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-0.17 mm, 2.55 mm], [-0.17 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-0.04 mm, -2.29 mm], [3.10 mm, 2.29 mm]], width: 0.9 mm) + stroke([[3.23 mm, 2.55 mm], [3.23 mm, -2.55 mm]], width: 0.9 mm) + stroke([[11.80 mm, -2.55 mm], [11.80 mm, 2.55 mm], [9.08 mm, -1.19 mm], [12.65 mm, -1.19 mm]], width: 0.9 mm) + stroke([[14.64 mm, 0.00 mm], [16.85 mm, 0.00 mm]], width: 0.9 mm) + stroke([[19.86 mm, 0.17 mm], [19.01 mm, 1.02 mm], [19.01 mm, 1.70 mm], [19.86 mm, 2.55 mm], [21.56 mm, 2.55 mm], [22.41 mm, 1.70 mm], [22.41 mm, 1.02 mm], [21.56 mm, 0.17 mm], [19.86 mm, 0.17 mm], [19.01 mm, -0.68 mm], [19.01 mm, -1.70 mm], [19.86 mm, -2.55 mm], [21.56 mm, -2.55 mm], [22.41 mm, -1.70 mm], [22.41 mm, -0.68 mm], [21.56 mm, 0.17 mm]], width: 0.9 mm), by: [(short_beams_a + short_beams_b) / 2, (y3a + y3b) / 2])
+    bent_beams_name = move(stroke([[-31.60 mm, -2.55 mm], [-31.60 mm, 2.55 mm], [-28.63 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-26.47 mm, -2.55 mm], [-26.47 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-23.07 mm, -2.55 mm], [-23.07 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-26.47 mm, 0.00 mm], [-23.07 mm, 0.00 mm]], width: 0.9 mm) + stroke([[-20.91 mm, 2.55 mm], [-20.91 mm, 0.85 mm], [-20.06 mm, 0.00 mm], [-17.51 mm, 0.00 mm]], width: 0.9 mm) + stroke([[-17.51 mm, 2.55 mm], [-17.51 mm, -1.70 mm], [-18.36 mm, -2.55 mm], [-20.48 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-15.35 mm, 2.55 mm], [-11.95 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-13.65 mm, 2.55 mm], [-13.65 mm, -2.55 mm]], width: 0.9 mm) + stroke([[-9.79 mm, 2.55 mm], [-9.79 mm, -2.55 mm], [-7.58 mm, -2.55 mm], [-6.81 mm, -1.70 mm], [-6.81 mm, -0.42 mm], [-7.58 mm, 0.43 mm], [-9.79 mm, 0.43 mm]], width: 0.9 mm) + stroke([[-5.03 mm, -2.55 mm], [-5.03 mm, 2.55 mm]], width: 0.9 mm) + stroke([[0.11 mm, -2.55 mm], [-2.87 mm, -2.55 mm], [-2.87 mm, 2.55 mm], [0.11 mm, 2.55 mm]], width: 0.9 mm) + stroke([[-2.87 mm, 0.00 mm], [-0.32 mm, 0.00 mm]], width: 0.9 mm) + stroke([[9.36 mm, 2.55 mm], [5.96 mm, 2.55 mm], [5.96 mm, -2.55 mm], [8.51 mm, -2.55 mm], [9.36 mm, -1.70 mm], [9.36 mm, -0.42 mm], [8.51 mm, 0.43 mm], [5.96 mm, 0.43 mm]], width: 0.9 mm) + stroke([[11.52 mm, -2.55 mm], [11.52 mm, 0.85 mm], [13.22 mm, 2.55 mm], [14.92 mm, 0.85 mm], [14.92 mm, -2.55 mm]], width: 0.9 mm) + stroke([[11.52 mm, -0.85 mm], [14.92 mm, -0.85 mm]], width: 0.9 mm) + stroke([[17.08 mm, -2.55 mm], [17.93 mm, -1.70 mm], [17.93 mm, 2.55 mm], [20.48 mm, 2.55 mm], [20.48 mm, -2.55 mm]], width: 0.9 mm) + stroke([[22.64 mm, -2.55 mm], [22.64 mm, 2.55 mm]], width: 0.9 mm) + stroke([[26.04 mm, 2.55 mm], [22.64 mm, -0.34 mm]], width: 0.9 mm) + stroke([[23.66 mm, 0.51 mm], [26.04 mm, -2.55 mm]], width: 0.9 mm) + stroke([[28.20 mm, 2.55 mm], [28.20 mm, -2.55 mm]], width: 0.9 mm) + stroke([[28.33 mm, -2.29 mm], [31.47 mm, 2.29 mm]], width: 0.9 mm) + stroke([[31.60 mm, 2.55 mm], [31.60 mm, -2.55 mm]], width: 0.9 mm), by: [(bent_beams_a + bent_beams_b) / 2, (y3a + y3b) / 2])
+    small_wheels_name = move(stroke([[2.55 mm, -15.60 mm], [-2.55 mm, -15.60 mm], [-2.55 mm, -13.05 mm], [-1.70 mm, -12.20 mm], [-0.85 mm, -12.20 mm], [0.00 mm, -13.05 mm], [0.00 mm, -15.60 mm]], width: 0.9 mm) + stroke([[2.55 mm, -9.19 mm], [2.55 mm, -7.49 mm], [1.70 mm, -6.64 mm], [-1.70 mm, -6.64 mm], [-2.55 mm, -7.49 mm], [-2.55 mm, -9.19 mm], [-1.70 mm, -10.04 mm], [1.70 mm, -10.04 mm], [2.55 mm, -9.19 mm]], width: 0.9 mm) + stroke([[2.55 mm, -4.48 mm], [1.70 mm, -3.63 mm], [-2.55 mm, -3.63 mm], [-2.55 mm, -1.08 mm], [2.55 mm, -1.08 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 1.08 mm], [2.55 mm, 1.08 mm]], width: 0.9 mm) + stroke([[2.29 mm, 1.21 mm], [-2.29 mm, 4.35 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 4.48 mm], [2.55 mm, 4.48 mm]], width: 0.9 mm) + stroke([[2.55 mm, 6.64 mm], [-2.55 mm, 6.64 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 10.04 mm], [0.34 mm, 6.64 mm]], width: 0.9 mm) + stroke([[-0.51 mm, 7.66 mm], [2.55 mm, 10.04 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 12.20 mm], [2.55 mm, 12.20 mm]], width: 0.9 mm) + stroke([[2.29 mm, 12.33 mm], [-2.29 mm, 15.47 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 15.60 mm], [2.55 mm, 15.60 mm]], width: 0.9 mm), by: [(small_wheels_a + small_wheels_b) / 2, (y4a + y4b) / 2])
+    small_gears_name = move(stroke([[-2.35 mm, -19.80 mm], [2.35 mm, -19.80 mm], [2.35 mm, -15.88 mm], [-2.35 mm, -15.88 mm]], width: 0.9 mm) + stroke([[2.35 mm, -17.84 mm], [-2.35 mm, -17.84 mm]], width: 0.9 mm) + stroke([[2.35 mm, -11.07 mm], [2.35 mm, -13.81 mm], [-2.35 mm, -13.81 mm], [-2.35 mm, -11.07 mm]], width: 0.9 mm) + stroke([[0.00 mm, -13.81 mm], [0.00 mm, -11.46 mm]], width: 0.9 mm) + stroke([[1.57 mm, -5.86 mm], [2.35 mm, -6.64 mm], [2.35 mm, -8.21 mm], [1.57 mm, -8.99 mm], [-1.57 mm, -8.99 mm], [-2.35 mm, -8.21 mm], [-2.35 mm, -6.64 mm], [-1.57 mm, -5.86 mm]], width: 0.9 mm) + stroke([[-2.35 mm, -3.78 mm], [-2.35 mm, -0.65 mm]], width: 0.9 mm) + stroke([[-2.35 mm, -2.21 mm], [2.35 mm, -2.21 mm]], width: 0.9 mm) + stroke([[2.35 mm, 4.17 mm], [2.35 mm, 1.43 mm], [-2.35 mm, 1.43 mm], [-2.35 mm, 4.17 mm]], width: 0.9 mm) + stroke([[0.00 mm, 1.43 mm], [0.00 mm, 3.78 mm]], width: 0.9 mm) + stroke([[2.35 mm, 6.25 mm], [-2.35 mm, 6.25 mm], [-2.35 mm, 8.60 mm], [-1.57 mm, 9.38 mm], [-0.78 mm, 9.38 mm], [0.00 mm, 8.60 mm], [0.00 mm, 6.25 mm]], width: 0.9 mm) + stroke([[2.35 mm, 11.46 mm], [-2.35 mm, 11.46 mm]], width: 0.9 mm) + stroke([[2.35 mm, 14.59 mm], [-2.35 mm, 14.59 mm]], width: 0.9 mm) + stroke([[0.00 mm, 11.46 mm], [0.00 mm, 14.59 mm]], width: 0.9 mm) + stroke([[-2.35 mm, 16.67 mm], [2.35 mm, 16.67 mm]], width: 0.9 mm) + stroke([[2.11 mm, 16.78 mm], [-2.12 mm, 19.68 mm]], width: 0.9 mm) + stroke([[-2.35 mm, 19.80 mm], [2.35 mm, 19.80 mm]], width: 0.9 mm), by: [(small_gears_a + small_gears_b) / 2, (y4a + y4b) / 2])
+    pins_name = move(stroke([[2.55 mm, -10.72 mm], [-2.55 mm, -10.72 mm], [-2.55 mm, -7.32 mm], [2.55 mm, -7.32 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -5.16 mm], [2.55 mm, -5.16 mm]], width: 0.9 mm) + stroke([[2.29 mm, -5.03 mm], [-2.29 mm, -1.89 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -1.76 mm], [2.55 mm, -1.76 mm]], width: 0.9 mm) + stroke([[2.55 mm, 0.40 mm], [-2.55 mm, 0.40 mm]], width: 0.9 mm) + stroke([[2.55 mm, 3.80 mm], [-2.55 mm, 3.80 mm]], width: 0.9 mm) + stroke([[0.00 mm, 0.40 mm], [0.00 mm, 3.80 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 5.96 mm], [2.55 mm, 5.96 mm], [2.55 mm, 8.17 mm], [1.70 mm, 8.94 mm], [0.42 mm, 8.94 mm], [-0.43 mm, 8.17 mm], [-0.43 mm, 5.96 mm]], width: 0.9 mm) + stroke([[2.55 mm, 10.72 mm], [-2.55 mm, 10.72 mm]], width: 0.9 mm), by: [(pins_a + pins_b) / 2, (y4a + y4b) / 2])
+    half_pins_name = move(stroke([[2.55 mm, -19.21 mm], [-2.55 mm, -19.21 mm], [-2.55 mm, -15.81 mm], [2.55 mm, -15.81 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -13.65 mm], [2.55 mm, -13.65 mm]], width: 0.9 mm) + stroke([[2.29 mm, -13.52 mm], [-2.29 mm, -10.37 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -10.25 mm], [2.55 mm, -10.25 mm]], width: 0.9 mm) + stroke([[2.55 mm, -8.09 mm], [-2.55 mm, -8.09 mm]], width: 0.9 mm) + stroke([[2.55 mm, -4.69 mm], [-2.55 mm, -4.69 mm]], width: 0.9 mm) + stroke([[0.00 mm, -8.09 mm], [0.00 mm, -4.69 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -2.53 mm], [2.55 mm, -2.53 mm], [2.55 mm, -0.32 mm], [1.70 mm, 0.45 mm], [0.42 mm, 0.45 mm], [-0.43 mm, -0.32 mm], [-0.43 mm, -2.53 mm]], width: 0.9 mm) + stroke([[2.55 mm, 2.23 mm], [-2.55 mm, 2.23 mm]], width: 0.9 mm) + stroke([[-1.53 mm, 8.08 mm], [-2.55 mm, 9.44 mm], [2.55 mm, 9.44 mm]], width: 0.9 mm) + stroke([[2.55 mm, 11.60 mm], [-2.55 mm, 13.64 mm]], width: 0.9 mm) + stroke([[-1.70 mm, 15.80 mm], [-2.55 mm, 16.66 mm], [-2.55 mm, 18.35 mm], [-1.70 mm, 19.20 mm], [-0.68 mm, 19.20 mm], [2.55 mm, 15.80 mm], [2.55 mm, 19.20 mm]], width: 0.9 mm), by: [(half_pins_a + half_pins_b) / 2, (y4a + y4b) / 2])
+    bushes_name = move(stroke([[-0.17 mm, -13.05 mm], [-1.02 mm, -12.20 mm], [-1.70 mm, -12.20 mm], [-2.55 mm, -13.05 mm], [-2.55 mm, -15.60 mm], [2.55 mm, -15.60 mm], [2.55 mm, -13.05 mm], [1.70 mm, -12.20 mm], [0.68 mm, -12.20 mm], [-0.17 mm, -13.05 mm], [-0.17 mm, -15.60 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -10.04 mm], [-2.55 mm, -6.64 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -8.34 mm], [2.55 mm, -8.34 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -4.48 mm], [-0.85 mm, -4.48 mm], [0.00 mm, -3.63 mm], [0.00 mm, -1.08 mm]], width: 0.9 mm) + stroke([[-2.55 mm, -1.08 mm], [1.70 mm, -1.08 mm], [2.55 mm, -1.93 mm], [2.55 mm, -4.06 mm]], width: 0.9 mm) + stroke([[2.55 mm, 1.08 mm], [1.70 mm, 1.93 mm], [-2.55 mm, 1.93 mm], [-2.55 mm, 4.48 mm], [2.55 mm, 4.48 mm]], width: 0.9 mm) + stroke([[2.55 mm, 6.64 mm], [-2.55 mm, 6.64 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 10.04 mm], [0.34 mm, 6.64 mm]], width: 0.9 mm) + stroke([[-0.51 mm, 7.66 mm], [2.55 mm, 10.04 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 12.20 mm], [2.55 mm, 12.20 mm]], width: 0.9 mm) + stroke([[2.29 mm, 12.33 mm], [-2.29 mm, 15.47 mm]], width: 0.9 mm) + stroke([[-2.55 mm, 15.60 mm], [2.55 mm, 15.60 mm]], width: 0.9 mm), by: [(bushes_a + bushes_b) / 2, (y4a + y4b) / 2])
+  }
+  names = cut(names_plan, depth: 0.6 mm)
+  // The tray name, to read from the front of the stack
+  sketch title_plan on xz(half) { title = stroke([[-52.00 mm, 25.40 mm], [-50.30 mm, 27.10 mm], [-46.90 mm, 27.10 mm], [-45.20 mm, 25.40 mm], [-45.20 mm, 23.36 mm], [-52.00 mm, 16.90 mm], [-45.20 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-33.50 mm, 16.90 mm], [-33.50 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-33.16 mm, 26.59 mm], [-29.25 mm, 21.66 mm], [-25.34 mm, 26.59 mm]], width: 1.8 mm) + stroke([[-25.00 mm, 27.10 mm], [-25.00 mm, 16.90 mm]], width: 1.8 mm) + stroke([[-14.73 mm, 16.90 mm], [-20.68 mm, 16.90 mm], [-20.68 mm, 27.10 mm], [-14.73 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-20.68 mm, 22.00 mm], [-15.58 mm, 22.00 mm]], width: 1.8 mm) + stroke([[-10.41 mm, 16.90 mm], [-3.61 mm, 27.10 mm]], width: 1.8 mm) + stroke([[-10.41 mm, 27.10 mm], [-3.61 mm, 16.90 mm]], width: 1.8 mm) + stroke([[0.71 mm, 16.90 mm], [0.71 mm, 23.70 mm], [4.11 mm, 27.10 mm], [7.51 mm, 23.70 mm], [7.51 mm, 16.90 mm]], width: 1.8 mm) + stroke([[0.71 mm, 20.30 mm], [7.51 mm, 20.30 mm]], width: 1.8 mm) + stroke([[11.83 mm, 16.90 mm], [11.83 mm, 27.10 mm]], width: 1.8 mm) + stroke([[18.63 mm, 16.90 mm], [18.63 mm, 27.10 mm]], width: 1.8 mm) + stroke([[11.83 mm, 22.00 mm], [18.63 mm, 22.00 mm]], width: 1.8 mm) + stroke([[22.95 mm, 27.10 mm], [22.95 mm, 16.90 mm]], width: 1.8 mm) + stroke([[23.21 mm, 17.41 mm], [29.50 mm, 26.59 mm]], width: 1.8 mm) + stroke([[29.75 mm, 27.10 mm], [29.75 mm, 16.90 mm]], width: 1.8 mm) + stroke([[34.08 mm, 16.90 mm], [34.08 mm, 27.10 mm]], width: 1.8 mm) + stroke([[40.88 mm, 27.10 mm], [34.08 mm, 21.32 mm]], width: 1.8 mm) + stroke([[36.12 mm, 23.02 mm], [40.88 mm, 16.90 mm]], width: 1.8 mm) + stroke([[45.20 mm, 16.90 mm], [45.20 mm, 23.70 mm], [48.60 mm, 27.10 mm], [52.00 mm, 23.70 mm], [52.00 mm, 16.90 mm]], width: 1.8 mm) + stroke([[45.20 mm, 20.30 mm], [52.00 mm, 20.30 mm]], width: 1.8 mm) }
+  title = cut(title_plan, depth: 0.5 mm)
+  // why: the kit name runs across all stacked trays. This tray carries its slice, by its place in the stack. Raised, since engraving halved what this wall takes in a knock
+  let level = 2 * (tall - nest)
+  sketch side_plan on yz(half) {
+    letters = stroke([[-71.00 mm, 90.00 mm - level], [-71.00 mm, 145.00 mm - level], [-65.00 mm, 151.00 mm - level], [-58.60 mm, 151.00 mm - level], [-52.60 mm, 145.00 mm - level], [-52.60 mm, 90.00 mm - level]], width: 6 mm) + stroke([[-71.00 mm, 127.80 mm - level], [-52.60 mm, 127.80 mm - level]], width: 6 mm) + stroke([[-42.60 mm, 90.00 mm - level], [-42.60 mm, 151.00 mm - level], [-30.20 mm, 151.00 mm - level], [-24.20 mm, 145.00 mm - level], [-24.20 mm, 133.80 mm - level], [-30.20 mm, 127.80 mm - level], [-42.60 mm, 127.80 mm - level]], width: 6 mm) + stroke([[-14.20 mm, 90.00 mm - level], [-14.20 mm, 154.00 mm - level]], width: 6 mm) + stroke([[-7.20 mm, 151.00 mm - level], [17.20 mm, 151.00 mm - level]], width: 6 mm) + stroke([[5.00 mm, 151.00 mm - level], [5.00 mm, 90.00 mm - level]], width: 6 mm) + stroke([[33.40 mm, 93.00 mm - level], [36.60 mm, 93.00 mm - level], [42.60 mm, 99.00 mm - level], [42.60 mm, 145.00 mm - level], [36.60 mm, 151.00 mm - level], [30.20 mm, 151.00 mm - level], [24.20 mm, 145.00 mm - level], [24.20 mm, 99.00 mm - level], [30.20 mm, 93.00 mm - level], [33.40 mm, 93.00 mm - level]], width: 6 mm) + stroke([[52.60 mm, 90.00 mm - level], [52.60 mm, 151.00 mm - level], [65.00 mm, 151.00 mm - level], [71.00 mm, 145.00 mm - level], [71.00 mm, 133.80 mm - level], [65.00 mm, 127.80 mm - level], [52.60 mm, 127.80 mm - level]], width: 6 mm) + stroke([[60.88 mm, 127.80 mm - level], [67.40 mm, 127.80 mm - level], [71.00 mm, 122.40 mm - level], [71.00 mm, 90.00 mm - level]], width: 6 mm)
+    slice = rect(size - 14 mm, tall - wall - 2.7 mm, center: [0, (tall + wall + 2.7 mm) / 2])
+    side_name = letters & slice
+  }
+  side_name = extrude(side_plan, 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame next = place(origin: [0, 0, tall - nest], z: [0, 0, 1])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}
